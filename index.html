@@ -591,6 +591,11 @@ footer.site a{color:#e9d3da}
 .lgc .alt{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px}
 .lgc .alt::before,.lgc .alt::after{content:"";flex:1;height:1px;background:var(--line)}
 .err{color:var(--bad);font-size:14px}
+.okm{color:var(--ok);font-size:14px;background:color-mix(in srgb,var(--ok) 10%,transparent);padding:10px 12px;border-radius:10px}
+.lnk{border:0;background:none;color:var(--pl);font-weight:600;cursor:pointer;justify-self:start;padding:4px 0;font-size:14px}
+.lnk:hover{text-decoration:underline}
+.gbtn{width:100%;background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+#lgAlt{display:grid}
 </style>
 <div class="lg">
   <div class="fm"><form class="lgc" id="lgF" novalidate>
@@ -599,12 +604,16 @@ footer.site a{color:#e9d3da}
     <div class="seg" role="group" aria-label="نوع الدخول"><button type="button" data-lm="in" aria-pressed="true">تسجيل الدخول</button><button type="button" data-lm="up" aria-pressed="false">حساب جديد</button></div>
     <label class="f" id="lgNameW" hidden>اسمك<input class="in" id="lgName" autocomplete="name" placeholder="مثال: عبدالله"></label>
     <label class="f">البريد الإلكتروني<input class="in" id="lgEmail" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com" required></label>
-    <label class="f">كلمة المرور<small id="lgPwH" hidden>6 أحرف أو أرقام على الأقل</small><input class="in" id="lgPw" type="password" dir="ltr" autocomplete="current-password" required minlength="6"></label>
-    <p class="err" id="lgErr" hidden></p>
+    <label class="f" id="lgPwW">كلمة المرور<small id="lgPwH" hidden>6 أحرف أو أرقام على الأقل</small><input class="in" id="lgPw" type="password" dir="ltr" autocomplete="current-password" minlength="6"></label>
+    <button type="button" class="lnk" id="lgForgot">نسيت كلمة المرور؟</button>
+    <p class="err" id="lgErr" role="alert" hidden></p>
+    <p class="okm" id="lgOk" role="status" hidden></p>
     <button class="btn lg" id="lgGo">دخول</button>
-    <p class="alt">أو</p>
-    <a class="btn gh" href="#dash" data-sandbox>جرّب لوحة تجريبية بدون حساب</a>
-    <p class="note">في هذا النموذج الحسابات تنحفظ في متصفحك فقط. في الإطلاق الرسمي يوصلك رمز تأكيد على بريدك.</p>
+    <button type="button" class="lnk" id="lgBack" hidden>رجوع لتسجيل الدخول</button>
+    <div id="lgAlt"><p class="alt">أو</p>
+    <button type="button" class="btn gh lg gbtn" id="lgGoogle"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>المتابعة بحساب Google</button>
+    <a class="btn gh" href="#dash" data-sandbox style="margin-top:10px;width:100%">جرّب لوحة تجريبية بدون حساب</a></div>
+    <p class="note" id="lgNote"></p>
   </form></div>
   <div class="art"><img src="img/r_cover.jpg" alt=""><h2>كل نشاط يبدأ بواجهة فاضية، وتصير له</h2><p>بعد ما تسجل، تختار نوع نشاطك وتبدأ تضيف صورك وأسعارك بحرية كاملة.</p></div>
 </div>
@@ -792,6 +801,11 @@ footer.site a{color:#e9d3da}
 <style>
 .fullm{min-height:100svh;background:var(--sand);display:grid;justify-items:center}
 .fullm .mn{width:100%;max-width:480px;height:100svh}
+.pubmsg{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:24px}
+.pubmsg b{font:700 28px/1.4 Amiri,serif}
+.pubmsg p{color:var(--mut)}
+.spin{width:36px;height:36px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--pl);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 .backbar{position:fixed;top:12px;right:12px;z-index:30;box-shadow:0 6px 16px #0003}
 </style>
 <div class="fullm" id="fullM"></div>
@@ -842,7 +856,7 @@ bag:'<path d="M27 40h46l-4 38H31z" fill="#6b1d36"/><path d="M40 40v-6a10 10 0 0 
 };
 const TILES=['#f6e3cf','#e8efe0','#f5dfe2','#e2e9f3','#f4ead0','#ece2f0'];
 const art=(k,bg)=>`<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-300" y="-300" width="700" height="700" fill="${bg||TILES[0]}"/><ellipse cx="50" cy="82" rx="30" ry="5" fill="#000" opacity=".1"/>${ART[k]||ART.plate}</svg>`;
-const thumb=it=>it.img?`<img src="${esc(it.img)}" alt="">`:art(it.art,it.bg);
+const thumb=it=>{const u=imgSrc(it.img);return u?`<img src="${esc(u)}" alt="" loading="lazy">`:art(it.art,it.bg)};
 
 /* ---------- business types ---------- */
 const TYPES={
@@ -900,14 +914,66 @@ function sampleOrders(st){
 }
 
 /* ---------- storage ---------- */
+/* ---------- BACKEND: Firebase (live) with local fallback (preview) ---------- */
+const FB_CFG={apiKey:"AIzaSyAI-TCs6Co-rGJCjRKx3pku3p1yKNGA9wM",authDomain:"wafadah.firebaseapp.com",projectId:"wafadah",storageBucket:"wafadah.firebasestorage.app",messagingSenderId:"15293551761",appId:"1:15293551761:web:166411b369db0144f71b30"};
+const FBV='10.14.1';
+let FB=null,UID=null,SRC='local',PUB=null,PUBUID=null;
+const IMG={};
+const imgSrc=v=>!v?'':String(v).startsWith('fs:')?(IMG[String(v).slice(3)]||''):v;
+async function fbInit(){
+  try{
+    const base=`https://www.gstatic.com/firebasejs/${FBV}/`;
+    const [a,au,fs]=await Promise.race([Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),8000))]);
+    const app=a.initializeApp(FB_CFG);
+    FB={auth:au.getAuth(app),db:fs.getFirestore(app),au,fs};FB.auth.languageCode='ar';return true;
+  }catch(e){FB=null;return false}
+}
+const fsd=(...p)=>FB.fs.doc(FB.db,...p), fsc=(...p)=>FB.fs.collection(FB.db,...p);
+async function loadImgs(uid){try{const q=await FB.fs.getDocs(fsc('stores',uid,'imgs'));q.forEach(d=>{IMG[d.id]=d.data().d})}catch(e){}}
+async function loadStore(uid){
+  const snap=await FB.fs.getDoc(fsd('stores',uid));
+  if(!snap.exists())return null;
+  await loadImgs(uid);
+  const st=snap.data().state;st.orders=[];
+  try{const q=await FB.fs.getDocs(FB.fs.query(fsc('stores',uid,'orders'),FB.fs.orderBy('at','desc'),FB.fs.limit(100)));q.forEach(d=>st.orders.push({id:d.id,...d.data()}))}catch(e){}
+  return st;
+}
+let saveT=null,saving=Promise.resolve();
+function save(){
+  if(!S)return;
+  if(SRC==='local'){if(!ME||!ACC[ME])return;ACC[ME].state=S;persistAcc();return}
+  clearTimeout(saveT);saveT=setTimeout(()=>{saving=saving.then(cloudSave).catch(e=>toast('تعذر الحفظ، تأكد من الاتصال بالإنترنت'))},500);
+}
+async function cloudSave(){
+  if(SRC!=='fb'||!UID||!S)return;
+  const ups=[];
+  const take=v=>{if(v&&String(v).startsWith('data:')){const id=uid()+uid();IMG[id]=v;ups.push(FB.fs.setDoc(fsd('stores',UID,'imgs',id),{d:v}));return 'fs:'+id}return v};
+  S.items.forEach(i=>{i.img=take(i.img)});S.biz.logo=take(S.biz.logo);S.biz.cover=take(S.biz.cover);
+  await Promise.all(ups);
+  const {orders,...rest}=S;
+  await FB.fs.setDoc(fsd('stores',UID),{state:JSON.parse(JSON.stringify(rest)),slug:S.biz.slug||'',updated:Date.now()});
+  const used=new Set([...S.items.map(i=>i.img),S.biz.logo,S.biz.cover].filter(v=>v&&String(v).startsWith('fs:')).map(v=>v.slice(3)));
+  for(const id of Object.keys(IMG)){if(!used.has(id)){delete IMG[id];FB.fs.deleteDoc(fsd('stores',UID,'imgs',id)).catch(()=>{})}}
+}
+async function claimSlug(slug,old){
+  if(SRC!=='fb')return true;
+  if(!/^[a-z0-9-]{3,40}$/.test(slug))return 'bad';
+  const r=fsd('slugs',slug);const s=await FB.fs.getDoc(r);
+  if(s.exists()){if(s.data().uid!==UID)return 'taken'}else await FB.fs.setDoc(r,{uid:UID});
+  if(old&&old!==slug){FB.fs.getDoc(fsd('slugs',old)).then(o=>{if(o.exists()&&o.data().uid===UID)FB.fs.deleteDoc(fsd('slugs',old))}).catch(()=>{})}
+  return true;
+}
+function orderUpdate(o){if(SRC==='fb'&&UID&&o.id)FB.fs.updateDoc(fsd('stores',UID,'orders',o.id),{st:o.st}).catch(()=>{})}
+const AUTH_ERR={'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة','auth/wrong-password':'البريد أو كلمة المرور غير صحيحة','auth/user-not-found':'ما فيه حساب بهذا البريد','auth/email-already-in-use':'هذا البريد مسجل من قبل، سجّل دخول','auth/weak-password':'كلمة المرور ضعيفة، خلها 6 أحرف أو أكثر','auth/invalid-email':'اكتب بريد إلكتروني صحيح','auth/too-many-requests':'محاولات كثيرة، جرّب بعد دقائق','auth/popup-closed-by-user':'انقفلت نافذة Google قبل ما يكتمل الدخول','auth/popup-blocked':'المتصفح منع نافذة Google، اسمح بالنوافذ المنبثقة','auth/network-request-failed':'تأكد من اتصالك بالإنترنت','auth/unauthorized-domain':'هذا الرابط غير مضاف في إعدادات الدخول'};
+const authMsg=e=>AUTH_ERR[e&&e.code]||'صار خطأ غير متوقع، جرّب مرة ثانية';
+
 const AKEY='wafadah-accts-v1',SKEY='wafadah-sess-v1',DEMO_EMAIL='demo@wafadah';
 let ACC={},ME=null,S=null;
 try{ACC=JSON.parse(localStorage.getItem(AKEY)||'{}')||{};ME=localStorage.getItem(SKEY)}catch(e){ACC={}}
 if(ME&&ACC[ME]&&ACC[ME].state)S=ACC[ME].state;else ME=null;
 function persistAcc(){try{localStorage.setItem(AKEY,JSON.stringify(ACC));ME?localStorage.setItem(SKEY,ME):localStorage.removeItem(SKEY)}catch(e){toast('تعذر الحفظ في المتصفح، المساحة ممتلئة. جرّب صوراً أصغر.')}}
-function save(){if(!ME||!ACC[ME])return;ACC[ME].state=S;persistAcc()}
-function signIn(email){ME=email;S=ACC[email].state||null;persistAcc()}
-function signOut(){ME=null;S=null;persistAcc()}
+function signIn(email){SRC='local';ME=email;S=ACC[email].state||null;persistAcc()}
+function signOut(){if(SRC==='fb'&&FB){FB.au.signOut(FB.auth)}ME=null;UID=null;S=null;SRC='local';persistAcc()}
 async function hashPw(pw){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('wafadah:'+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of pw)h=(h*31+c.charCodeAt(0))|0;return 'x'+h}}
 function sandbox(){if(!ACC[DEMO_EMAIL]){const st=make('restaurant');st.orders=sampleOrders(st);st.demo=true;ACC[DEMO_EMAIL]={name:'حساب تجريبي',pw:'',state:st}}signIn(DEMO_EMAIL)}
 function emptyState(type){const st=make(type);st.secs=[];st.items=[];st.orders=[];st.biz.cover='';st.loyalty.on=false;st.promo.on=false;return st}
@@ -932,7 +998,7 @@ function menuHTML(st,ctx){
   const vis=st.items.filter(i=>i.on);
   const secs=st.secs.filter(s=>vis.some(i=>i.sec===s.id));
   const pat=`<svg aria-hidden="true"><defs><pattern id="hp-${ctx}" width="44" height="52" patternUnits="userSpaceOnUse"><path d="M7 52V26a15 15 0 0 1 30 0v26" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.4"/></pattern></defs><rect width="100%" height="100%" fill="url(#hp-${ctx})"/></svg>`;
-  const lg=b.logo?`<img src="${esc(b.logo)}" alt="">`:esc((b.name||'و').replace(/^(مطعم|محمصة|مجمع|صالون|أجنحة|متجر)\s+/,'').trim().replace(/^ال/,'').charAt(0));
+  const lg=imgSrc(b.logo)?`<img src="${esc(imgSrc(b.logo))}" alt="">`:esc((b.name||'و').replace(/^(مطعم|محمصة|مجمع|صالون|أجنحة|متجر)\s+/,'').trim().replace(/^ال/,'').charAt(0));
   const promo=st.promo.on&&UIS[ctx].promo?`<div class="mn-promo"><b>${esc(st.promo.title)}</b><span>${esc(st.promo.text)}</span></div>`:'';
   const loy=st.loyalty.on?`<div class="mn-loy"><i>${Array.from({length:+st.loyalty.n},(_,k)=>`<u class="${k<2?'f':''}"></u>`).join('')}</i><span>اجمع ${+st.loyalty.n} أختام واحصل على ${esc(st.loyalty.reward)}</span></div>`:'';
   const feat=vis.filter(i=>i.badges.some(x=>FEAT.includes(x))).slice(0,6);
@@ -940,7 +1006,7 @@ function menuHTML(st,ctx){
   const pill=s=>{const f=vis.find(i=>i.sec===s.id&&i.img);return f?`<img src="${esc(f.img)}" alt="">`:''};
   return `<div class="mn" data-ctx="${ctx}" style="--m-bg:${th.bg};--m-card:${th.card};--m-ink:${th.ink};--m-mut:${th.mut};--m-line:${th.line};--acc:${esc(st.look.acc)}">
   <div class="mn-sc">
-    <div class="mn-top"><header class="mn-hero">${b.cover?`<img src="${esc(b.cover)}" alt="">`:pat}<button class="mn-ic" data-a="search" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></header><div class="mn-logo">${lg}</div></div>
+    <div class="mn-top"><header class="mn-hero">${imgSrc(b.cover)?`<img src="${esc(imgSrc(b.cover))}" alt="">`:pat}<button class="mn-ic" data-a="search" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></header><div class="mn-logo">${lg}</div></div>
     <div class="mn-head"><h3>${esc(b.name)}</h3><p>${esc(b.tag)}</p>
       <div class="mn-chips"><span class="${b.open?'op':'cl'}">${b.open?'مفتوح الآن':'مغلق حالياً'}</span>${b.city?`<span>${esc(b.city)}</span>`:''}${b.hours?`<span>${esc(b.hours)}</span>`:''}</div></div>
     <div class="mn-srch" hidden><input data-f="q" placeholder="ابحث في ${T.mode==='book'?'الخدمات':'المنيو'}..." aria-label="بحث"></div>
@@ -1017,9 +1083,13 @@ document.addEventListener('click',e=>{
     const T=TYPES[st.biz.type],{t,lines}=cartInfo(ctx),u=UIS[ctx],ot=(T.ot||['استلام'])[u.ot];
     const txt=`طلب جديد من واجهة ${st.biz.name}\n${lines.map(l=>`• ${l.it.name}${l.op.length?` (${l.op.map(o=>o.n).join('، ')})`:''} × ${l.q} = ${fmt(l.unit*l.q)} ${SAR}`).join('\n')}\nنوع الطلب: ${ot}${u.where?` (${u.where})`:''}${u.notes&&u.notes.length?`\nملاحظات: ${u.notes.join('، ')}`:''}\nالإجمالي: ${fmt(t)} ${SAR}`;
     a.href=waLink(st,txt);
-    if(ctx==='live'){S.orders.unshift({id:uid(),no:1040+S.orders.length+1,st:'new',ago:0,at:Date.now(),type:ot,who:u.where||'زبون',lines:lines.map(l=>({n:l.it.name+(l.op.length?` (${l.op.map(o=>o.n).join('، ')})`:''),q:l.q,p:l.unit}))});save();toast('انحفظ الطلب في لوحة التحكم وانفتح واتساب')}
+    const od={no:1000+Math.floor(Math.random()*9000),st:'new',at:Date.now(),type:ot,who:u.where||'زبون',total:t,lines:lines.map(l=>({n:l.it.name+(l.op.length?` (${l.op.map(o=>o.n).join('، ')})`:''),q:l.q,p:l.unit}))};
+    const target=ctx==='pub'?PUBUID:(ctx==='live'&&SRC==='fb'?UID:null);
+    if(target&&FB){FB.fs.addDoc(fsc('stores',target,'orders'),od).then(r=>{if(ctx==='live'){S.orders.unshift({id:r.id,...od})}}).catch(()=>{})}
+    else if(ctx==='live'){S.orders.unshift({id:uid(),...od});save()}
+    if(ctx==='live')toast('انحفظ الطلب في لوحة التحكم وانفتح واتساب');if(ctx==='pub')toast('تم إرسال طلبك، أكمل الإرسال في واتساب')
     CART[ctx]={};UIS[ctx].notes=[];updBar(ctx);setTimeout(()=>closeSheet(ctx),300);return}
-  if(act==='book'&&ctx==='live'){const it=st.items.find(i=>i.id===id);S.orders.unshift({id:uid(),no:1040+S.orders.length+1,st:'new',ago:0,at:Date.now(),type:'حجز',who:'عبر واتساب',lines:[{n:it.name,q:1,p:it.price}]});save()}
+  if(act==='book'&&(ctx==='live'||ctx==='pub')){const it=st.items.find(i=>i.id===id);const od={no:1000+Math.floor(Math.random()*9000),st:'new',at:Date.now(),type:'حجز',who:'عبر واتساب',total:it.price,lines:[{n:it.name,q:1,p:it.price}]};const target=ctx==='pub'?PUBUID:(SRC==='fb'?UID:null);if(target&&FB){FB.fs.addDoc(fsc('stores',target,'orders'),od).then(r=>{if(ctx==='live')S.orders.unshift({id:r.id,...od})}).catch(()=>{})}else if(ctx==='live'){S.orders.unshift({id:uid(),...od});save()}}
 });
 document.addEventListener('scroll',e=>{const sc=e.target;if(!sc.classList||!sc.classList.contains('mn-sc'))return;const m=sc.closest('.mn'),pills=$('.mn-pills',m);let cur=null;$$('.mn-sec[data-sec]',sc).forEach(s=>{if(s.offsetTop-pills.offsetHeight-10<=sc.scrollTop)cur=s.dataset.sec});if(!cur)return;$$('.mn-pills button',m).forEach(b=>b.classList.toggle('on',b.dataset.id===cur))},true);
 
@@ -1091,7 +1161,9 @@ $('#suCard').addEventListener('click',e=>{
   if(n.dataset.su==='back'){SU.step--;suRender();return}
   if(SU.step===1&&!SU.name){toast('اكتب اسم النشاط');return}
   if(SU.step<2){SU.step++;suRender();return}
-  {const ex=suState();S=emptyState(SU.type);S.biz.name=ex.biz.name;S.biz.slug=SU.slug||((ME||'').split('@')[0].toLowerCase().replace(/[^a-z0-9-]/g,'')||'my-store');S.biz.whats=SU.whats||'';S.look=ex.look;ACC[ME].state=S;save()}SU={step:0,type:'restaurant',name:'',slug:'',whats:'',theme:'',acc:''};
+  {const ex=suState();const st=emptyState(SU.type);st.biz.name=ex.biz.name;let sl=(SU.slug||((ME||'').split('@')[0].toLowerCase().replace(/[^a-z0-9-]/g,''))||'my-store').slice(0,40);if(sl.length<3)sl=sl+'-store';st.biz.slug=sl;st.biz.whats=SU.whats||'';st.look=ex.look;
+   if(SRC==='fb'){n.disabled=true;claimSlug(sl).then(async r=>{n.disabled=false;if(r!==true){SU.step=1;suRender();toast(r==='taken'?'هذا الرابط محجوز، اختر رابط ثاني':'الرابط لازم يكون 3 أحرف إنجليزية أو أكثر');return}st.biz._claimed=sl;S=st;await cloudSave();SU={step:0,type:'restaurant',name:'',slug:'',whats:'',theme:'',acc:''};toast('حسابك جاهز، ابدأ أضف أقسامك وأصنافك');location.hash='dash'}).catch(()=>{n.disabled=false;toast('تعذر الحفظ، تأكد من الاتصال')});return}
+   S=st;ACC[ME].state=S;save()}SU={step:0,type:'restaurant',name:'',slug:'',whats:'',theme:'',acc:''};
   toast('حسابك جاهز، ابدأ أضف أقسامك وأصنافك');location.hash='dash';
 });
 $('#suCard').addEventListener('input',e=>{if(e.target.id==='su-name'||e.target.id==='su-wa'||e.target.id==='su-slug'){suGrab();mountMenu($('#suPhone'),suState(),'demo-su')}});
@@ -1110,11 +1182,11 @@ info:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
 edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',del:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',down:'<path d="M12 5v14M6 13l6 6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/>'};
 const ic=k=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 const NAV=[['dash','الرئيسية','home'],['dash-content','المنيو والعناصر','content'],['dash-look','المظهر والهوية','look'],['dash-orders','الطلبات والحجوزات','orders'],['dash-qr','الباركود والرابط','qr'],['dash-domain','ربط الدومين','domain'],['dash-loyalty','الولاء والعروض','loyalty'],['dash-plan','الباقة','plan'],['dash-info','بيانات النشاط','info']];
-const link=()=>`https://wafadah.com/${S.biz.slug}`;
+const link=()=>`${location.origin}${location.pathname}?m=${encodeURIComponent(S.biz.slug)}`;
 function sidebar(page){
   const nw=S.orders.filter(o=>o.st==='new').length;
   $('#sb').innerHTML=`<a class="mark" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 37V18a13 13 0 0 1 26 0v19" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 37V22a6 6 0 0 1 12 0v15z" fill="#d99a1e"/></svg>وِفادة</a>
-  <div class="biz"><b>${esc(S.biz.name)}</b><span>wafadah.com/${esc(S.biz.slug)}</span></div>
+  <div class="biz"><b>${esc(S.biz.name)}</b><span>${esc(location.host+location.pathname)}?m=${esc(S.biz.slug)}</span></div>
   ${NAV.map(([h,n,k],i)=>(i===7?'<small>الحساب</small>':'')+`<a href="#${h}" class="${page===h?'on':''}">${ic(k)}${n}${h==='dash-orders'&&nw?`<i>${nw}</i>`:''}</a>`).join('')}
   <div class="ft"><a href="#menu">${ic('eye')}عرض واجهتي</a><div class="acct"><span>${S.demo?'حساب تجريبي':esc(ME)}</span><button data-d="logout">تسجيل خروج</button></div></div>`;
 }
@@ -1170,8 +1242,8 @@ function pLook(){
   const L=S.look;
   return topbar('المظهر والهوية')+`<div class="withpv"><div style="display:grid;gap:20px">
   <div class="pnl"><h3>الشعار والغلاف</h3>
-    <div class="upl"><span class="th">${S.biz.logo?`<img src="${esc(S.biz.logo)}" alt="">`:art('suite','#f5dfe2')}</span><label class="btn gh sm">رفع الشعار<input type="file" accept="image/*" hidden data-up="logo"></label>${S.biz.logo?'<button class="btn dn sm" data-d="rm-logo">إزالة</button>':''}</div>
-    <div class="upl"><span class="th" style="width:120px">${S.biz.cover?`<img src="${esc(S.biz.cover)}" alt="">`:`<svg viewBox="0 0 120 72"><rect width="120" height="72" fill="${esc(L.acc)}"/></svg>`}</span><label class="btn gh sm">رفع صورة الغلاف<input type="file" accept="image/*" hidden data-up="cover"></label>${S.biz.cover?'<button class="btn dn sm" data-d="rm-cover">إزالة</button>':''}</div>
+    <div class="upl"><span class="th">${imgSrc(S.biz.logo)?`<img src="${esc(imgSrc(S.biz.logo))}" alt="">`:art('suite','#f5dfe2')}</span><label class="btn gh sm">رفع الشعار<input type="file" accept="image/*" hidden data-up="logo"></label>${S.biz.logo?'<button class="btn dn sm" data-d="rm-logo">إزالة</button>':''}</div>
+    <div class="upl"><span class="th" style="width:120px">${imgSrc(S.biz.cover)?`<img src="${esc(imgSrc(S.biz.cover))}" alt="">`:`<svg viewBox="0 0 120 72"><rect width="120" height="72" fill="${esc(L.acc)}"/></svg>`}</span><label class="btn gh sm">رفع صورة الغلاف<input type="file" accept="image/*" hidden data-up="cover"></label>${S.biz.cover?'<button class="btn dn sm" data-d="rm-cover">إزالة</button>':''}</div>
     <p class="note">الشعار المربع 512×512، والغلاف العريض 1200×600 يطلعون بأفضل شكل.</p></div>
   <div class="pnl"><h3>الطابع</h3><div class="themes">${Object.entries(MT).map(([k,m])=>`<button data-d="theme" data-v="${k}" aria-pressed="${L.theme===k}" style="background:${m.card};color:${m.ink}"><i style="background:${m.bg};border:1px solid ${m.line}"><u style="background:${esc(L.acc)}"></u><u style="background:${m.line}"></u></i>${m.n}</button>`).join('')}</div></div>
   <div class="pnl"><h3>لون الهوية</h3><div class="cols">${ACCS.map(c=>`<button data-d="acc" data-v="${c}" aria-pressed="${L.acc===c}" style="background:${c}" aria-label="لون ${c}"></button>`).join('')}<label class="btn gh sm">لون مخصص<input type="color" value="${esc(L.acc)}" data-d="acc-pick" style="width:28px;height:28px;border:0;padding:0;background:none"></label></div></div>
@@ -1197,7 +1269,7 @@ function pOrders(){
 function pQR(){
   S.done.qr=true;save();
   return topbar('الباركود والرابط')+`<div class="two">
-  <div class="pnl" style="justify-items:center"><div class="qrcard"><h3>${esc(S.biz.name)}</h3><div class="qr" id="qrBox"></div><b>امسح وتصفّح ${T().mode==='book'?'خدماتنا':'المنيو'}</b><span>wafadah.com/${esc(S.biz.slug)}</span></div>
+  <div class="pnl" style="justify-items:center"><div class="qrcard"><h3>${esc(S.biz.name)}</h3><div class="qr" id="qrBox"></div><b>امسح وتصفّح ${T().mode==='book'?'خدماتنا':'المنيو'}</b><span>${esc(location.host+location.pathname)}?m=${esc(S.biz.slug)}</span></div>
     <p class="note">خذ لقطة شاشة للبطاقة واطبعها، أو اطلب من المطبعة مقاس 10×15 سم للطاولات.</p></div>
   <div style="display:grid;gap:20px">
     <div class="pnl"><h3>رابط واجهتك</h3><div class="linkbox"><code>${esc(link())}</code><button class="btn sm" data-d="share">${ic('copy')}نسخ</button></div>
@@ -1318,8 +1390,8 @@ $('#v-dash').addEventListener('click',e=>{
   if(d==='rm-logo'){S.biz.logo='';save();rerender();return}
   if(d==='rm-cover'){S.biz.cover='';save();rerender();return}
   if(d==='of'){of=v;rerender();return}
-  if(d==='adv'){const o=S.orders.find(x=>x.id===id);o.st=OST[o.st][3];save();rerender();toast('تحدّثت حالة الطلب');return}
-  if(d==='cancel'){const o=S.orders.find(x=>x.id===id);o.st='cancel';save();rerender();return}
+  if(d==='adv'){const o=S.orders.find(x=>x.id===id);o.st=OST[o.st][3];orderUpdate(o);save();rerender();toast('تحدّثت حالة الطلب');return}
+  if(d==='cancel'){const o=S.orders.find(x=>x.id===id);o.st='cancel';orderUpdate(o);save();rerender();return}
   if(d==='dm-save'){const n=$('#dm').value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/.*$/,'');if(n&&!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(n)){toast('اكتب الدومين بهذا الشكل: example.com');return}S.domain.name=n;S.domain.state=n?'wait':'none';save();rerender();return}
   if(d==='bill'){bill=v;rerender();return}
   if(d==='reset'){confirmM('نمسح كل محتوى واجهتك ونرجعها فاضية؟',()=>{const t=S.biz.type;const keep={...S.biz};S=emptyState(t);S.biz={...S.biz,name:keep.name,slug:keep.slug,whats:keep.whats};save();rerender();toast('رجعت واجهتك فاضية')});return}
@@ -1345,31 +1417,50 @@ $('#v-dash').addEventListener('change',async e=>{
   if(d==='pro-on'){S.promo.on=t.checked;persist();return}
   if(d==='open'){S.biz.open=t.checked;save();return}
   if(d==='type'){S.biz.type=t.value;save();rerender();toast('تغيّرت طريقة الطلب وأسماء الأزرار حسب نوع النشاط');return}
+  if(t.dataset.b==='slug'&&SRC==='fb'){const nw=S.biz.slug,old=S.biz._claimed||'';if(nw===old)return;const r=await claimSlug(nw,old);if(r!==true){S.biz.slug=old;t.value=old;toast(r==='taken'?'هذا الرابط محجوز':'الرابط لازم يكون 3 أحرف إنجليزية أو أكثر');save();return}S.biz._claimed=nw;save();toast('تم تحديث رابط واجهتك');return}
   if(d==='lang-en'){S.biz.langs=t.checked?['ar','en']:['ar'];save();return}
   if(t.dataset.up){const f=t.files[0];if(!f)return;const url=await shrink(f,t.dataset.up==='logo'?400:1200);if(!url){toast('تعذر قراءة الصورة');return}S.biz[t.dataset.up]=url;save();rerender();return}
 });
 
 /* ---------- LOGIN ---------- */
 let LM='in',AFTER='dash',WANT_UP=false;
-function lgMode(m){LM=m;$$('[data-lm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lm===m));$('#lgNameW').hidden=m!=='up';$('#lgPwH').hidden=m!=='up';$('#lgT').textContent=m==='up'?'أنشئ حسابك':'أهلاً بعودتك';$('#lgGo').textContent=m==='up'?'إنشاء الحساب':'دخول';$('#lgPw').autocomplete=m==='up'?'new-password':'current-password';$('#lgErr').hidden=true}
+function lgMode(m){LM=m;$$('[data-lm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lm===m));const r=m==='reset';
+  $('.seg').hidden=r;$('#lgNameW').hidden=m!=='up';$('#lgPwH').hidden=m!=='up';$('#lgPwW').hidden=r;$('#lgForgot').hidden=m!=='in';$('#lgBack').hidden=!r;$('#lgAlt').hidden=r;
+  $('#lgT').textContent=r?'استرجاع كلمة المرور':m==='up'?'أنشئ حسابك':'أهلاً بعودتك';$('#lgGo').textContent=r?'أرسل رابط الاسترجاع':m==='up'?'إنشاء الحساب':'دخول';
+  $('#lgPw').autocomplete=m==='up'?'new-password':'current-password';$('#lgErr').hidden=true;$('#lgOk').hidden=true;
+  $('#lgGoogle').hidden=!FB;$('#lgNote').textContent=FB?(r?'بيوصلك إيميل فيه رابط تعيين كلمة مرور جديدة. شيك على البريد غير المرغوب أيضاً.':'بياناتك محفوظة بأمان في Google Firebase، وتقدر تدخل من أي جهاز.'):'وضع المعاينة: الحسابات هنا تنحفظ في متصفحك فقط. الدخول الحقيقي يشتغل على رابط المنصة المنشور.'}
 $$('[data-lm]').forEach(b=>b.addEventListener('click',()=>lgMode(b.dataset.lm)));
+$('#lgForgot').addEventListener('click',()=>lgMode('reset'));
+$('#lgBack').addEventListener('click',()=>lgMode('in'));
+function lgBusy(b){$('#lgGo').disabled=b;$('#lgGoogle').disabled=b;$('#lgGo').style.opacity=b?.6:1}
 $('#lgF').addEventListener('submit',async e=>{e.preventDefault();
   const em=$('#lgEmail').value.trim().toLowerCase(),pw=$('#lgPw').value,er=$('#lgErr');
-  const fail=m=>{er.textContent=m;er.hidden=false};
+  const fail=m=>{er.textContent=m;er.hidden=false;lgBusy(false)};er.hidden=true;$('#lgOk').hidden=true;
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return fail('اكتب بريد إلكتروني صحيح');
+  if(LM==='reset'){
+    if(!FB)return fail('استرجاع كلمة المرور يشتغل على رابط المنصة المنشور');
+    lgBusy(true);try{await FB.au.sendPasswordResetEmail(FB.auth,em);const o=$('#lgOk');o.textContent='أرسلنا رابط الاسترجاع إلى '+em+' إذا كان مسجلاً عندنا.';o.hidden=false;lgBusy(false)}catch(x){fail(authMsg(x))}return}
   if(pw.length<6)return fail('كلمة المرور لازم تكون 6 أحرف أو أكثر');
-  const h=await hashPw(pw);
+  lgBusy(true);
+  if(FB){try{
+      if(LM==='up'){const c=await FB.au.createUserWithEmailAndPassword(FB.auth,em,pw);const nm=$('#lgName').value.trim();if(nm)await FB.au.updateProfile(c.user,{displayName:nm});AFTER='start';toast('تم إنشاء حسابك، خلنا نجهز واجهتك')}
+      else{await FB.au.signInWithEmailAndPassword(FB.auth,em,pw);toast('أهلاً بعودتك')}
+    }catch(x){fail(authMsg(x))}lgBusy(false);return}
+  const h=await hashPw(pw);lgBusy(false);
   if(LM==='up'){if(ACC[em])return fail('هذا البريد مسجل من قبل، سجّل دخول');ACC[em]={name:$('#lgName').value.trim(),pw:h,state:null,created:Date.now()};signIn(em);toast('تم إنشاء حسابك، خلنا نجهز واجهتك');location.hash='start';return}
   if(!ACC[em]||ACC[em].pw!==h||!ACC[em].pw)return fail('البريد أو كلمة المرور غير صحيحة');
   signIn(em);toast('أهلاً بعودتك');location.hash=S?AFTER:'start';
 });
+$('#lgGoogle').addEventListener('click',async()=>{if(!FB)return;lgBusy(true);try{await FB.au.signInWithPopup(FB.auth,new FB.au.GoogleAuthProvider());toast('أهلاً بك')}catch(x){const er=$('#lgErr');er.textContent=authMsg(x);er.hidden=false}lgBusy(false)});
 /* ---------- LIVE DEMO ---------- */
 let dmType='restaurant';
 function demoRender(){$('#dmTabs').innerHTML=Object.keys(TYPES).map(k=>`<button class="tab" role="tab" data-dt="${k}" aria-selected="${k===dmType}">${TYPES[k].label}</button>`).join('');CART['demo-full']={};mountMenu($('#dmPhone'),DEMO[dmType],'demo-full')}
 $('#dmTabs').addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(!b)return;dmType=b.dataset.dt;demoRender()});
 
 /* ---------- ROUTER ---------- */
+let READY=false;
 function route(){
+  if(!READY)return;
   let h=(location.hash||'#home').slice(1)||'home';
   const views={home:'v-home',start:'v-start',menu:'v-menu',login:'v-login',demo:'v-demo'};
   let v=views[h]||(PAGES[h]?'v-dash':'v-home');
@@ -1385,7 +1476,29 @@ function route(){
   if(v==='v-menu'){CART.live={};mountMenu($('#fullM'),S,'live')}
 }
 addEventListener('hashchange',route);
-route();
+async function bootPublic(slug){
+  $$('body>div[id^="v-"]').forEach(x=>x.hidden=x.id!=='v-menu');$('.backbar').hidden=true;
+  const box=$('#fullM');box.innerHTML='<div class="pubmsg"><span class="spin"></span><p>جاري تحميل الواجهة...</p></div>';
+  if(!FB){box.innerHTML='<div class="pubmsg"><b>تعذر الاتصال</b><p>تأكد من الإنترنت وحدّث الصفحة.</p></div>';return}
+  try{const sd=await FB.fs.getDoc(fsd('slugs',slug));if(!sd.exists())throw new Error('nf');PUBUID=sd.data().uid;
+    const st=await FB.fs.getDoc(fsd('stores',PUBUID));if(!st.exists())throw new Error('nf');await loadImgs(PUBUID);
+    PUB=st.data().state;PUB.orders=[];document.title=PUB.biz.name+' | وِفادة';CART.pub={};mountMenu(box,PUB,'pub');
+  }catch(e){box.innerHTML=`<div class="pubmsg"><b>${e.message==='nf'?'الواجهة غير موجودة':'تعذر التحميل'}</b><p>${e.message==='nf'?'تأكد من الرابط أو الباركود.':'تأكد من الإنترنت وحدّث الصفحة.'}</p><a class="btn" href="${location.pathname}">زيارة وِفادة</a></div>`}
+}
+(async()=>{
+  const pm=new URLSearchParams(location.search).get('m');
+  const ok=await fbInit();
+  if(pm){bootPublic(pm.toLowerCase());return}
+  if(!ok){READY=true;route();return}
+  const demoSess=ME===DEMO_EMAIL&&ACC[DEMO_EMAIL];
+  if(!demoSess){ME=null;S=null}
+  let first=true;
+  FB.au.onAuthStateChanged(FB.auth,async u=>{
+    if(u){SRC='fb';UID=u.uid;ME=u.email||u.displayName||'';try{S=await loadStore(u.uid)}catch(e){S=null;toast('تعذر تحميل بياناتك، حدّث الصفحة')}if(S&&!S.biz._claimed)S.biz._claimed=S.biz.slug;if(!first&&/^(#login|#start|#?)$/.test(location.hash||'')){location.hash=S?AFTER:'start'}}
+    else if(SRC==='fb'){UID=null;ME=null;S=null;SRC='local'}
+    first=false;READY=true;route();
+  });
+})();
 }
 </script>
 </body>
