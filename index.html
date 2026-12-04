@@ -1186,8 +1186,8 @@ let ACC={},ME=null,S=null;
 try{ACC=JSON.parse(localStorage.getItem(AKEY)||'{}')||{};ME=localStorage.getItem(SKEY)}catch(e){ACC={}}
 if(ME&&ACC[ME]&&ACC[ME].state)S=ACC[ME].state;else ME=null;
 function persistAcc(){try{localStorage.setItem(AKEY,JSON.stringify(ACC));ME?localStorage.setItem(SKEY,ME):localStorage.removeItem(SKEY)}catch(e){toast('تعذر الحفظ في المتصفح، المساحة ممتلئة. جرّب صوراً أصغر.')}}
-function signIn(email){SRC='local';ME=email;S=ACC[email].state||null;persistAcc()}
-function signOut(){if(SRC==='fb'&&FB){FB.au.signOut(FB.auth)}ME=null;UID=null;S=null;SRC='local';persistAcc()}
+function signIn(email){SRC='local';ME=email;S=ACC[email].state||null;SUB=null;persistAcc()}
+function signOut(){if(SRC==='fb'&&FB){FB.au.signOut(FB.auth)}ME=null;UID=null;S=null;SUB=null;ADM=null;SRC='local';persistAcc()}
 async function hashPw(pw){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('wafadah:'+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of pw)h=(h*31+c.charCodeAt(0))|0;return 'x'+h}}
 function sandbox(){if(!ACC[DEMO_EMAIL]||!ACC[DEMO_EMAIL].state.v2){const st=make('restaurant');st.v2=1;st.orders=sampleOrders(st);st.demo=true;st.tables=[1,2,3,4,5,6].map(n=>({id:uid(),n:'طاولة '+n}));const H=36e5;st.revs=[[5,'عبدالله','المندي خرافي والخدمة سريعة، أكيد بنرجع',3],[5,'أم فيصل','طلبنا توصيل ووصل حار ومرتب، الله يعطيكم العافية',20],[4,'سعد','المشاوي ممتازة، بس الانتظار طال شوي وقت الذروة',52],[5,'','أفضل برجر جربته في مكة',75],[4,'نوف','الحلا لذيذ والأسعار معقولة',130]].map(([r,n,c,h])=>({id:uid(),r,n,c,h:false,at:Date.now()-h*H}));st.rating={a:4.6,n:5};ACC[DEMO_EMAIL]={name:'حساب تجريبي',pw:'',state:st}}signIn(DEMO_EMAIL)}
 function emptyState(type){const st=make(type);st.secs=[];st.items=[];st.orders=[];st.biz.cover='';st.biz.slides=[];st.loyalty.on=false;st.promo.on=false;return st}
@@ -1218,12 +1218,14 @@ stamp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 const BCLS=b=>/الأكثر/.test(b)?'b-top':/حار/.test(b)?'b-hot':/جديد/.test(b)?'b-new':/نباتي/.test(b)?'b-veg':/عرض|استشارة/.test(b)?'b-deal':'';
 const BI=p=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${p}</svg>`;
 const BICO={'b-top':BI('<path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5-4.9-4.5 6.6-.8z"/>'),'b-hot':BI('<path d="M12 2s5.5 5.2 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.3 1.2-4 2.3-5 0 2.2 1 3.4 2.2 3.4 0-3.2-.9-5.8 1-8.9z"/>'),'b-new':BI('<path d="M12 2l2 7 7 3-7 3-2 7-2-7-7-3 7-3z"/>'),'b-veg':BI('<path d="M20 4c-9 0-15 4-15 11 0 1.5.4 3 1 4l1.5-1.5C9 13 12 10 16 8c-3 2.5-5.5 5.5-7 9.5 1 .3 2 .5 3 .5 7 0 9-7 8-14z"/>'),'b-deal':BI('<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9zm4.5-4.5a1.5 1.5 0 1 0 0-.01z"/>'),'b-sv':BI('<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9zm4.5-4.5a1.5 1.5 0 1 0 0-.01z"/>')};
-function badgesHTML(it,st){const out=it.badges.map(x=>{const c=BCLS(x);return `<span class="${c}">${BICO[c]||''}${esc(x)}</span>`});if(it.old>it.price&&it.price>0)out.push(`<span class="b-sv">${BICO['b-sv']}وفّر ${fmt(it.old-it.price)} ${SAR}</span>`);if(st&&st.loyalty.on&&TYPES[st.biz.type].mode==='cart'&&it.price>0)out.push(`<span class="b-st">${IC.stamp}يمنح ختم</span>`);return out.length?`<span class="bd">${out.join('')}</span>`:''}
+let CURPRO=true;
+function badgesHTML(it,st){const out=it.badges.map(x=>{const c=BCLS(x);return `<span class="${c}">${BICO[c]||''}${esc(x)}</span>`});if(it.old>it.price&&it.price>0)out.push(`<span class="b-sv">${BICO['b-sv']}وفّر ${fmt(it.old-it.price)} ${SAR}</span>`);if(CURPRO&&st&&st.loyalty.on&&TYPES[st.biz.type].mode==='cart'&&it.price>0)out.push(`<span class="b-st">${IC.stamp}يمنح ختم</span>`);return out.length?`<span class="bd">${out.join('')}</span>`:''}
 function metaHTML(it,st){if(!it.meta)return '';const cal=TYPES[st.biz.type].meta==='cal';return `<em class="kc ${cal?'':'du'}">${cal?IC.flame:IC.clock}${esc(it.meta)}</em>`}
 function slidesOf(b){return [b.cover,...(b.slides||[])].map(imgSrc).filter(Boolean).slice(0,5)}
 function freeDel(st){const T=TYPES[st.biz.type];if(T.mode!=='cart'||!(T.ot||[]).some(o=>/توصيل|شحن/.test(o)))return 0;const v=st.biz.freeDel;return v===undefined||v===''?FREE_DEL:+v||0}
 function menuHTML(st,ctx){
   CTX[ctx]=st;CART[ctx]=CART[ctx]||{};UIS[ctx]=UIS[ctx]||{ot:0,promo:true};
+  const P=PLANCTX[ctx]=ctx==='pub'?planOf(st,PUBSUB):ctx==='live'?myPlan():'pro',pro=isPro(P),ord=canOrder(P);CURPRO=pro;
   const T=TYPES[st.biz.type],th=MT[st.look.theme]||MT.ivory,b=st.biz;
   const vis=st.items.filter(i=>i.on);
   const secs=st.secs.filter(s=>vis.some(i=>i.sec===s.id));
@@ -1232,15 +1234,15 @@ function menuHTML(st,ctx){
   const lg=imgSrc(b.logo)?`<img src="${esc(imgSrc(b.logo))}" alt="">`:ini;
   const sl=slidesOf(b);
   const hero=sl.length?sl.map((u,k)=>`<div class="sl ${k?'':'on'}"><img src="${esc(u)}" alt="" ${k?'loading="lazy"':(ctx==='pub'?'fetchpriority="high"':'')} decoding="async"></div>`).join('')+(sl.length>1?`<div class="mn-dots">${sl.map((_,k)=>`<button data-a="dot" data-k="${k}" class="${k?'':'on'}" aria-label="صورة ${k+1}"></button>`).join('')}</div>`:''):pat;
-  const promo=st.promo.on&&UIS[ctx].promo?`<div class="mn-promo"><b>${esc(st.promo.title)}</b><span>${esc(st.promo.text)}</span></div>`:'';
-  const loy=st.loyalty.on?`<div class="mn-loy"><i>${Array.from({length:+st.loyalty.n},(_,k)=>`<u class="${k<2?'f':''}"></u>`).join('')}</i><span>اجمع ${+st.loyalty.n} أختام واحصل على ${esc(st.loyalty.reward)}</span></div>`:'';
+  const promo=pro&&st.promo.on&&UIS[ctx].promo?`<div class="mn-promo"><b>${esc(st.promo.title)}</b><span>${esc(st.promo.text)}</span></div>`:'';
+  const loy=pro&&st.loyalty.on?`<div class="mn-loy"><i>${Array.from({length:+st.loyalty.n},(_,k)=>`<u class="${k<2?'f':''}"></u>`).join('')}</i><span>اجمع ${+st.loyalty.n} أختام واحصل على ${esc(st.loyalty.reward)}</span></div>`:'';
   const feat=vis.filter(i=>i.badges.some(x=>FEAT.includes(x))).slice(0,6);
   const featH=feat.length>1?`<div class="mn-feat"><${ctx==='pub'?'h2':'div'} class="sh">${T.mode==='book'?'الأكثر حجزاً':'الأكثر طلباً'}</${ctx==='pub'?'h2':'div'}><div class="fr">${feat.map((it,k)=>`<button class="fc" data-a="item" data-id="${it.id}"><span class="th">${thumb(it,1)}</span><span class="rk">#${k+1}</span><b>${esc(it.name)}</b><strong>${it.price?fmt(it.price)+' '+SAR:'مجاناً'}</strong></button>`).join('')}</div></div>`:'';
   const pill=s=>{const f=vis.find(i=>i.sec===s.id&&imgSrc(i.img));return f?`<img src="${esc(imgSrc(f.img,1))}" alt="" loading="lazy" decoding="async">`:esc(s.name.replace(/^ال/,'').charAt(0))};
-  const fd=freeDel(st);
-  const rt=st.rating&&st.rating.n?st.rating:null,tbn=UIS[ctx].tb;
+  const fd=ord?freeDel(st):0;
+  const rt=pro&&st.rating&&st.rating.n?st.rating:null,tbn=pro?UIS[ctx].tb:'';
   const info=[tbn?`<span class="tbl">${esc(tbn)}</span>`:'',`<span class="mn-st ${b.open?'op':'cl'}">${b.open?'مفتوح الآن':'مغلق حالياً'}</span>`,rt?`<span class="rt" data-a="rate" role="button" tabindex="0"><b>★</b>${rt.a} <small style="font-weight:400">(${fmt(rt.n)})</small></span>`:'',b.city?`<span>${IC.pin}${esc(b.city)}</span>`:'',b.hours?`<span>${IC.clock}${esc(b.hours)}</span>`:'',fd?`<span>${IC.truck}توصيل مجاني فوق ${fmt(fd)} ${SAR}</span>`:''].join('');
-  return `<div class="mn" data-ctx="${ctx}" style="--m-bg:${th.bg};--m-card:${th.card};--m-ink:${th.ink};--m-mut:${th.mut};--m-line:${th.line};--acc:${safeCol(st.look.acc)};--acct:${st.look.theme==='night'?`color-mix(in srgb,${safeCol(st.look.acc)} 50%,#fff)`:safeCol(st.look.acc)}">
+  return `<div class="mn ${ord?'':'noord'}" data-ctx="${ctx}" style="--m-bg:${th.bg};--m-card:${th.card};--m-ink:${th.ink};--m-mut:${th.mut};--m-line:${th.line};--acc:${safeCol(st.look.acc)};--acct:${st.look.theme==='night'?`color-mix(in srgb,${safeCol(st.look.acc)} 50%,#fff)`:safeCol(st.look.acc)}">
   <div class="mn-sc">
     <header class="mn-hero">${hero}<div class="mn-tb"><button data-a="share" aria-label="مشاركة">${IC.share}</button></div></header>
     <div class="mn-card">
@@ -1252,7 +1254,7 @@ function menuHTML(st,ctx){
     ${secs.length>1?`<nav class="mn-pills" aria-label="الأقسام">${secs.map((s,k)=>`<button data-a="sec" data-id="${s.id}" class="${k?'':'on'}"><i>${pill(s)}</i><span>${esc(s.name)}</span></button>`).join('')}</nav>`:''}
     ${secs.length?secs.map(s=>{const its=vis.filter(i=>i.sec===s.id);return `<section class="mn-sec" data-sec="${s.id}"><${ctx==='pub'?'h2':'div'} class="sh">${esc(s.name)} <small>${its.length}</small></${ctx==='pub'?'h2':'div'}><div class="mn-list ${st.look.layout==='grid'?'grid':''}">${its.map(it=>itemCard(it,st)).join('')}</div></section>`}).join(''):`<div class="mn-none"><b>القائمة قيد التجهيز</b>نضيف ${T.mode==='book'?'خدماتنا':'أصنافنا'} قريباً</div>`}
     <div class="mn-none" data-none hidden><b>ما لقينا نتائج</b>جرّب كلمة ثانية</div>
-    ${vis.length?`<button class="mn-rate" data-a="rate"><span><b>قيّم تجربتك</b><small>رأيك يهمنا ويساعدنا نصير أفضل</small></span><i>★★★★★</i></button>`:''}
+    ${vis.length&&pro?`<button class="mn-rate" data-a="rate"><span><b>قيّم تجربتك</b><small>رأيك يهمنا ويساعدنا نصير أفضل</small></span><i>★★★★★</i></button>`:''}
     <footer class="mn-foot">${socHTML(b)}<b>${esc(b.name)}</b><span>الأسعار بالريال السعودي وتشمل ضريبة القيمة المضافة</span><span>واجهة من وِفادة</span></footer>
   </div>
   ${fd?`<div class="mn-fd">${IC.gift}<div><span data-fdt></span><i><b data-fdb></b></i></div></div>`:''}
@@ -1292,17 +1294,17 @@ function waLink(st,text){return `https://wa.me/${String(st.biz.whats||'').replac
 function sheetTotal(pn,it){const q=+$('[data-q]',pn).textContent;const add=$$('[data-opt]:checked',pn).reduce((a,x)=>a+(it.opts[+x.value]||{p:0}).p,0);$('[data-tot]',pn).textContent=fmt((it.price+add)*q)+' '+SAR}
 function itemSheet(ctx,id){
   const st=CTX[ctx],it=st.items.find(i=>i.id===id),T=TYPES[st.biz.type];if(!it)return;
-  const book=T.mode==='book';
+  const book=T.mode==='book',P=PLANCTX[ctx]||'pro';CURPRO=isPro(P);
   const msg=`السلام عليكم، أبغى ${book?'أحجز':'أطلب'}: ${it.name}${it.price?` (${fmt(it.price)} ${SAR})`:''}\nالاسم:\nالموعد المناسب:`;
-  const ops=(it.opts||[]).length?`<div class="ops"><b>إضافات اختيارية</b>${it.opts.map((o,k)=>`<label><input type="checkbox" data-opt value="${k}"><span>${esc(o.n)}</span><em>${o.p?'+'+fmt(o.p)+' '+SAR:'مجاناً'}</em></label>`).join('')}</div>`:'';
+  const ops=CURPRO&&(it.opts||[]).length?`<div class="ops"><b>إضافات اختيارية</b>${it.opts.map((o,k)=>`<label><input type="checkbox" data-opt value="${k}"><span>${esc(o.n)}</span><em>${o.p?'+'+fmt(o.p)+' '+SAR:'مجاناً'}</em></label>`).join('')}</div>`:'';
   sheet(ctx,`<div class="im">${thumb(it)}<button class="x" data-a="close" aria-label="إغلاق">×</button></div>
   <div class="bdy">${badgesHTML(it,st)}
   <h4>${esc(it.name)}</h4><p class="ds">${esc(it.desc)}</p>
   <div class="mt">${it.meta?`<span>${T.meta==='cal'?IC.flame:IC.clock}${esc(it.meta)}</span>`:''}${!book&&st.biz.type!=='store'?`<span>${IC.clock}يتحضر خلال 15 إلى 20 دقيقة</span>`:''}</div>
   <div class="pr">${priceHTML(it)}</div>
   ${book?'':ops}
-  <textarea data-f="note" rows="2" placeholder="ملاحظة للطلب (اختياري)" aria-label="ملاحظة"></textarea>
-  ${book?`<a class="mn-add" href="${waLink(st,msg)}" target="_blank" rel="noopener" data-a="book" data-id="${it.id}"><span>${T.add} عبر واتساب</span><span>${it.price?fmt(it.price)+' '+SAR:'مجاناً'}</span></a>`
+  ${canOrder(P)?`<textarea data-f="note" rows="2" placeholder="ملاحظة للطلب (اختياري)" aria-label="ملاحظة"></textarea>`:''}
+  ${!canOrder(P)?`<p class="nom">${book?'الحجز':'الطلب'} أونلاين غير متاح حالياً. تقدر تتواصل مع ${esc(st.biz.name)} مباشرة.</p>`:book?`<a class="mn-add" href="${waLink(st,msg)}" target="_blank" rel="noopener" data-a="book" data-id="${it.id}"><span>${T.add} عبر واتساب</span><span>${it.price?fmt(it.price)+' '+SAR:'مجاناً'}</span></a>`
   :`<div class="row"><div class="qty"><button data-a="q-" data-id="${it.id}" aria-label="أقل">−</button><span data-q>1</span><button data-a="q+" data-id="${it.id}" aria-label="أكثر">+</button></div><button class="mn-add" data-a="add" data-id="${it.id}"><span>${T.add}</span><span data-tot>${fmt(it.price)} ${SAR}</span></button></div>`}
   </div>`);
 }
@@ -1333,6 +1335,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('.mn [data-a]');if(!a)return;
   const m=a.closest('.mn'),ctx=m.dataset.ctx,st=CTX[ctx],act=a.dataset.a,id=a.dataset.id;
   if(act==='sec'){const sc=$('.mn-sc',m),t=$(`[data-sec="${id}"]`,sc),pills=$('.mn-pills',m);sc.scrollTo({top:t.offsetTop-pills.offsetHeight+2,behavior:'smooth'});$$('.mn-pills button',m).forEach(b=>b.classList.toggle('on',b===a));return}
+  if((act==='add'||act==='book'||act==='send'||act==='cart')&&!canOrder(PLANCTX[ctx]||'pro')){e.preventDefault();toast('الطلب أونلاين غير متاح حالياً');return}
   if(act==='rate'){rateSheet(ctx);return}
   if(act==='star'){const k=+a.dataset.k,pn=a.closest('.pn');pn.dataset.r=k;$$('[data-a="star"]',pn).forEach(b=>b.classList.toggle('f',+b.dataset.k<=k));$('[data-a="rv-send"]',pn).disabled=false;return}
   if(act==='rv-send'){const pn=a.closest('.pn'),r=+pn.dataset.r||0;if(r<1||r>5)return;const n=$('[data-f="rn"]',pn).value.trim().slice(0,40),c=$('[data-f="rc"]',pn).value.trim().slice(0,400);a.disabled=true;
@@ -1421,7 +1424,7 @@ function suRender(){
   const head=`<div class="ph"><a class="mark" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 37V18a13 13 0 0 1 26 0v19" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 37V22a6 6 0 0 1 12 0v15z" fill="#d99a1e"/></svg>وِفادة</a><span class="note">الخطوة ${SU.step+1} من 3</span></div>`;
   let body='';
   if(SU.step===0)body=`<div><h2>وش نوع نشاطك؟</h2><p class="note" style="margin-top:6px">نجهز لك قالب بالأقسام وطريقة الطلب المناسبة، وتقدر تغيره بعدين.</p></div>
-    <div class="tpick">${Object.entries(TYPES).map(([k,t],n)=>`<button data-su-t="${k}" aria-pressed="${SU.type===k}"><span class="a"><img src="img/${TPL[k].cover}.jpg" alt=""></span>${t.label}<span class="note" style="font-weight:400">${t.desc}</span></button>`).join('')}</div>`;
+    <div class="tpick">${Object.entries(TYPES).map(([k,t],n)=>`<button data-su-t="${k}" aria-pressed="${SU.type===k}"><span class="a"><img src="img/s/${TPL[k].cover}.webp" alt="" loading="lazy"></span>${t.label}<span class="note" style="font-weight:400">${t.desc}</span></button>`).join('')}</div>`;
   if(SU.step===1)body=`<div><h2>عرّفنا على نشاطك</h2><p class="note" style="margin-top:6px">هذي البيانات تظهر لزبائنك أعلى الواجهة.</p></div>
     <label class="f">اسم النشاط<input class="in" id="su-name" value="${esc(SU.name)}" placeholder="مثال: ${esc(T.name)}" maxlength="40"></label>
     <label class="f">رابط واجهتك<small>حروف إنجليزية وأرقام وشرطة فقط</small><span class="slug"><span dir="ltr">?m=</span><input id="su-slug" value="${esc(SU.slug)}" placeholder="${esc(T.slug)}" maxlength="30" spellcheck="false" autocapitalize="off"></span></label>
@@ -1443,7 +1446,7 @@ $('#suCard').addEventListener('click',e=>{
   if(n.dataset.su==='back'){SU.step--;suRender();return}
   if(SU.step===1&&!SU.name){toast('اكتب اسم النشاط');return}
   if(SU.step<2){SU.step++;suRender();return}
-  {const ex=suState();const st=emptyState(SU.type);st.biz.name=ex.biz.name;let sl=(SU.slug||((ME||'').split('@')[0].toLowerCase().replace(/[^a-z0-9-]/g,''))||'my-store').slice(0,40);if(sl.length<3)sl=sl+'-store';st.biz.slug=sl;st.biz.whats=SU.whats||'';st.look=ex.look;
+  {const ex=suState();const st=emptyState(SU.type);st.created=Date.now();st.biz.name=ex.biz.name;let sl=(SU.slug||((ME||'').split('@')[0].toLowerCase().replace(/[^a-z0-9-]/g,''))||'my-store').slice(0,40);if(sl.length<3)sl=sl+'-store';st.biz.slug=sl;st.biz.whats=SU.whats||'';st.look=ex.look;
    if(SRC==='fb'){n.disabled=true;claimSlug(sl).then(async r=>{n.disabled=false;if(r!==true){SU.step=1;suRender();toast(r==='taken'?'هذا الرابط محجوز، اختر رابط ثاني':'الرابط لازم يكون 3 أحرف إنجليزية أو أكثر');return}st.biz._claimed=sl;S=st;await cloudSave();SU={step:0,type:'restaurant',name:'',slug:'',whats:'',theme:'',acc:''};toast('حسابك جاهز، ابدأ أضف أقسامك وأصنافك');location.hash='dash'}).catch(()=>{n.disabled=false;toast('تعذر الحفظ، تأكد من الاتصال')});return}
    S=st;ACC[ME].state=S;save()}SU={step:0,type:'restaurant',name:'',slug:'',whats:'',theme:'',acc:''};
   toast('حسابك جاهز، ابدأ أضف أقسامك وأصنافك');location.hash='dash';
@@ -1463,7 +1466,7 @@ plan:'<path d="M4 7h16v12H4z"/><path d="M4 11h16M8 15h3"/>',
 info:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
 edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',del:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',down:'<path d="M12 5v14M6 13l6 6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/>'};
 const ic=k=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
-const NAVG=()=>[[null,[['dash','الرئيسية','home']]],['المتابعة',[['dash-stats','الإحصائيات','stats'],['dash-orders',T().mode==='book'?'الحجوزات':'الطلبات','orders']]],['القائمة',[['dash-content',T().mode==='book'?'الخدمات والأسعار':'المنيو والعناصر','content'],['dash-look','المظهر والهوية','look'],['dash-qr','الباركود والرابط','qr'],...(hasTables(S)?[['dash-tables','إدارة الطاولات','tables']]:[])]],['التسويق',[['dash-loyalty','الولاء والعروض','loyalty']]],['العملاء',[['dash-customers','العملاء','users'],['dash-reviews','تقييم العملاء','star2']]],['الإدارة',[['dash-info','بيانات النشاط','info'],['dash-domain','ربط الدومين','domain'],['dash-plan','الباقة','plan']]]];
+const NAVG=()=>[[null,[['dash','الرئيسية','home']]],['المتابعة',[['dash-stats','الإحصائيات','stats'],['dash-orders',T().mode==='book'?'الحجوزات':'الطلبات','orders']]],['القائمة',[['dash-content',T().mode==='book'?'الخدمات والأسعار':'المنيو والعناصر','content'],['dash-look','المظهر والهوية','look'],['dash-qr','الباركود والرابط','qr'],...(hasTables(S)?[['dash-tables','إدارة الطاولات','tables']]:[])]],['التسويق',[['dash-loyalty','الولاء والعروض','loyalty']]],['العملاء',[['dash-customers','العملاء','users'],['dash-reviews','تقييم العملاء','star2']]],['الإدارة',[['dash-info','بيانات النشاط','info'],['dash-domain','ربط الدومين','domain'],['dash-plan','الباقة','plan'],...(isAdmin()?[['dash-admin','إدارة المنصة','users']]:[])]]];
 const link=()=>`${location.origin}${location.pathname}?m=${encodeURIComponent(S.biz.slug)}`;
 function sidebar(page){
   const nw=S.orders.filter(o=>o.st==='new').length;
@@ -1537,6 +1540,7 @@ const OST={new:['جديد','s-new','ابدأ التحضير','prep'],prep:['قي
 let of='all';
 function ago(o){const m=o.at?Math.round((Date.now()-o.at)/60000):o.ago;return m<1?'الآن':m<60?`قبل ${m} دقيقة`:`قبل ${Math.round(m/60)} ساعة`}
 function pOrders(){
+  if(!isPro(myPlan()))return topbar(T().mode==='book'?'الحجوزات':'الطلبات')+lockHTML('لوحة الطلبات بالحالات من مزايا الباقة الاحترافية','في باقتك الحالية توصلك الطلبات والحجوزات على واتساب مباشرة. رقّ للاحترافية عشان تتابعها هنا بحالاتها (جديد، قيد التحضير، جاهز، مكتمل).');
   const all=S.orders.filter(o=>of==='all'||o.st===of).sort((a,b)=>oAt(b)-oAt(a)),lim=UI.ol||24,list=all.slice(0,lim);
   const cnt=k=>S.orders.filter(o=>k==='all'||o.st===k).length;
   return topbar(T().mode==='book'?'الحجوزات':'الطلبات')+`
@@ -1561,17 +1565,18 @@ function pQR(){
   </div></div>`;
 }
 function pDomain(){
-  const d=S.domain;
+  const d=S.domain,p=myPlan(),paid=['basic','pro','gold'].includes(p);
   return topbar('ربط الدومين')+`<div class="two"><div class="pnl"><h3>دومينك الخاص</h3>
-  <p class="note">ما تحتاج تنقل ملكية الدومين. اكتبه هنا، وأضف السجلين عند الشركة اللي اشتريته منها مثل GoDaddy أو Namecheap أو نطاق السعودية.</p>
-  <label class="f">الدومين<input class="in" id="dm" dir="ltr" placeholder="example.com" value="${esc(d.name)}"></label>
-  <button class="btn" data-d="dm-save">احفظ واعرض السجلات</button>
-  ${d.name?`<div class="scroll"><table class="dns"><thead><tr><th>النوع</th><th>الاسم</th><th>القيمة</th></tr></thead><tbody><tr><td>CNAME</td><td><code>www</code></td><td><code>${esc(S.biz.slug)}.wafadah.app</code></td></tr><tr><td>A</td><td><code>@</code></td><td><code>76.76.21.21</code></td></tr></tbody></table></div>
-  <div class="lr"><div><b>الحالة: بانتظار إضافة السجلات</b><span>بعد ما تضيفها، التحقق ياخذ من دقائق إلى 24 ساعة.</span></div><span class="tagS s-prep">بالانتظار</span></div>
-  <p class="note">في هذا النموذج القيم توضيحية ولا يتم فحص حقيقي للدومين.</p>`:''}
-  </div><div class="pnl" style="background:var(--plf);color:#fff;border-color:var(--plf)"><h3>نربطه عنك</h3><p style="color:#f1dbe2">في باقة وفادة الذهبية فريقنا يربط الدومين ويتأكد من شهادة الأمان، وأنت ما تسوي شي.</p><a class="btn gd" href="#dash-plan">شوف الباقة الذهبية</a></div></div>`;
+  <p class="note">تقدر تربط واجهتك بدومينك (مثل menu.yourname.sa) بدون ما تنقل ملكيته. اكتب الدومين وأرسل الطلب، وفريق وِفادة يرسل لك السجلات المطلوبة ويتابع معك الربط خطوة بخطوة.</p>
+  <label class="f">الدومين<input class="in" id="dm" dir="ltr" placeholder="example.com" value="${esc(d.name)}" maxlength="80"></label>
+  <button class="btn" data-d="dm-save">${d.state==='req'?'حدّث الطلب':'أرسل طلب الربط'}</button>
+  ${d.name&&d.state==='req'?`<div class="lr"><div><b>طلبك وصل: ${esc(d.name)}</b><span>بنتواصل معك على واتساب بالسجلات المطلوبة. الربط ياخذ عادة من ساعة إلى 24 ساعة بعد إضافتها.</span></div><span class="tagS s-prep">قيد المعالجة</span></div>`:''}
+  ${!paid&&!S.demo?'<p class="note">ربط الدومين متاح في كل الباقات المدفوعة. تقدر ترسل الطلب الحين، ويتفعل الربط بعد الاشتراك.</p>':''}
+  </div><div class="pnl"><h3>ما عندك دومين؟</h3><p class="note">رابطك الحالي يشتغل مباشرة وتقدر تطبعه في الباركود من الحين:</p><p dir="ltr" style="text-align:right;word-break:break-all"><code>${esc(link())}</code></p><p class="note">تشتري الدومين من نطاق السعودية (.sa) أو أي شركة دومينات، وبعدها ترسل لنا الطلب من هنا.</p></div></div>`;
 }
+
 function pLoyalty(){
+  if(!isPro(myPlan()))return topbar('الولاء والعروض')+proLock('بطاقة الأختام والعروض الخاصة');
   const L=S.loyalty,P=S.promo;
   return topbar('الولاء والعروض')+`<div class="withpv"><div style="display:grid;gap:20px">
   <div class="pnl"><div class="lr"><div><h3>بطاقة الأختام</h3><span>كل ${T().mode==='book'?'حجز':'طلب'} يضيف ختم، وإذا اكتملت ياخذ الزبون مكافأته.</span></div><label class="sw"><input type="checkbox" data-d="loy-on" ${L.on?'checked':''} aria-label="تفعيل بطاقة الأختام"><span></span></label></div>
@@ -1581,11 +1586,16 @@ function pLoyalty(){
   </div><div class="sticky"><div class="phone" id="pvPhone"></div></div></div>`;
 }
 function pPlan(){
-  const left=14;
-  return topbar('الباقة')+`<div class="pnl"><div class="lr"><div><h3>أنت في الفترة التجريبية</h3><span>باقي ${left} يوم، وكل مزايا الباقة الاحترافية مفعّلة لك.</span></div><span class="tagS s-ready">تجريبي</span></div></div>
+  const p=myPlan(),d=daysLeft(SUB,S);
+  const st=S.demo?`<h3>حساب تجريبي</h3><span>هذا حساب للتجربة، وكل مزايا الباقة الاحترافية مفعّلة فيه.</span>`
+    :p==='trial'?`<h3>أنت في الفترة التجريبية</h3><span>باقي ${d} ${d===1?'يوم':d<=10?'أيام':'يوم'}، وكل مزايا الباقة الاحترافية مفعّلة لك.</span>`
+    :p==='expired'?`<h3>${SUB&&SUB.plan&&SUB.plan!=='trial'?'انتهى اشتراكك':'انتهت الفترة التجريبية'}</h3><span>واجهتك ظاهرة لزبائنك لكن الطلب والحجز متوقف. اختر باقة وتتفعل بعد تأكيد الدفع.</span>`
+    :`<h3>باقتك: ${PLAN_N[p]}</h3><span>سارية حتى ${new Date(tsMs(SUB.until)).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})}، باقي ${d} يوم.</span>`;
+  const tag=p==='expired'?'<span class="tagS s-cancel">منتهية</span>':p==='trial'||S.demo?'<span class="tagS s-prep">تجريبي</span>':'<span class="tagS s-ready">فعّالة</span>';
+  return topbar('الباقة')+`<div class="pnl"><div class="lr"><div>${st}</div>${tag}</div></div>
   <div class="bill" role="group" aria-label="مدة الدفع"><button data-d="bill" data-v="y" aria-pressed="${bill==='y'}">سنوي · شهرين مجاناً</button><button data-d="bill" data-v="m" aria-pressed="${bill==='m'}">شهري</button></div>
-  <div class="plans">${plansHTML(S.plan==='trial'?'none':S.plan)}</div>
-  <p class="note">الدفع بمدى وآبل باي والبطاقات، أو تحويل بنكي. في هذا النموذج لا يتم دفع حقيقي.</p>`;
+  <div class="plans">${plansHTML(['basic','pro','gold'].includes(p)?p:'none')}</div>
+  <p class="note">بعد ما ترسل طلبك يتواصل معك فريق وِفادة بطريقة الدفع (تحويل بنكي أو رابط دفع)، وتتفعل الباقة في حسابك أول ما يتأكد الدفع.</p>`;
 }
 function pInfo(){
   const b=S.biz;
@@ -1605,6 +1615,57 @@ function pInfo(){
   </div>
   <div class="pnl"><h3>تفريغ الواجهة</h3><p class="note">يمسح كل الأقسام والأصناف والطلبات ويرجّع واجهتك فاضية، وحسابك يبقى.</p><div><button class="btn dn" data-d="reset">تفريغ الواجهة</button></div></div>`;
 }
+/* ---------- SUBSCRIPTIONS ---------- */
+const ADMIN_EMAIL='ismailosmanamirhamzh@gmail.com',TRIAL_DAYS=14,DAY=864e5;
+const PLAN_N={trial:'التجربة المجانية',basic:'الأساسية',pro:'الاحترافية',gold:'وفادة الذهبية',expired:'منتهية'};
+let SUB=null,PUBSUB=null;const PLANCTX={};
+const tsMs=v=>v&&v.toMillis?v.toMillis():+v||0;
+function planOf(st,sub){if(st&&st.demo)return 'pro';const now=Date.now();if(sub&&sub.plan)return tsMs(sub.until)>now?sub.plan:'expired';const c=+(st&&st.created)||now;return now<c+TRIAL_DAYS*DAY?'trial':'expired'}
+const isPro=p=>p==='trial'||p==='pro'||p==='gold';
+const canOrder=p=>p!=='expired';
+function myPlan(){return planOf(S,SUB)}
+function daysLeft(sub,st){const u=sub&&sub.plan?tsMs(sub.until):(+(st&&st.created)||Date.now())+TRIAL_DAYS*DAY;return Math.max(0,Math.ceil((u-Date.now())/DAY))}
+function isAdmin(){try{const u=SRC==='fb'&&FB&&FB.auth.currentUser;return !!(u&&u.email===ADMIN_EMAIL&&u.emailVerified)}catch(e){return false}}
+async function ensureSub(){
+  if(!S)return;
+  if(SRC!=='fb'){const a=ACC[ME];if(!a)return;if(!S.created){S.created=Date.now();a.state=S}if(!a.sub&&!S.demo)a.sub={plan:'trial',until:S.created+TRIAL_DAYS*DAY};SUB=a.sub||null;persistAcc();return}
+  try{const r=fsd('subs',UID),d=await FB.fs.getDoc(r);
+    if(d.exists()){const x=d.data();SUB={plan:x.plan,until:tsMs(x.until)};return}
+    const until=FB.fs.Timestamp.fromMillis(Date.now()+TRIAL_DAYS*DAY);await FB.fs.setDoc(r,{plan:'trial',until});SUB={plan:'trial',until:until.toMillis()}}catch(e){SUB=null}
+}
+function lockHTML(title,txt){return `<div class="pnl lock"><span class="lki" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>${title}</h3><p class="note">${txt}</p><a class="btn" href="#dash-plan">اعرض الباقات</a></div>`}
+const proLock=t=>lockHTML(t+' من مزايا الباقة الاحترافية','رقّ باقتك للاحترافية أو الذهبية وتتفعل لك فوراً بعد تأكيد الاشتراك.');
+function planBanner(){const p=myPlan();if(S.demo)return '';const d=daysLeft(SUB,S);
+  if(p==='expired')return `<div class="pbn bad"><b>${SUB&&SUB.plan&&SUB.plan!=='trial'?'انتهى اشتراكك':'انتهت الفترة التجريبية'}</b><span>واجهتك ظاهرة لزبائنك، لكن الطلب والحجز متوقف لين تشترك.</span><a class="btn sm" href="#dash-plan">اشترك الآن</a></div>`;
+  if(p==='trial'&&d<=3)return `<div class="pbn"><b>باقي ${d} ${d===1?'يوم':'أيام'} على نهاية التجربة</b><span>اشترك قبل ما تنتهي عشان ما يتوقف الطلب عند زبائنك.</span><a class="btn sm" href="#dash-plan">اختر باقتك</a></div>`;
+  return ''}
+function subReqModal(k){const pl=PLANS.find(x=>x.k===k);if(!pl)return;const yr=k==='gold'||bill==='y',price=yr?pl.y:pl.m;
+  const msg=`السلام عليكم، أبغى أشترك في باقة ${pl.n} (${yr?'سنوي':'شهري'} · ${fmt(price)} ريال)\nالنشاط: ${S.biz.name}\nالرابط: ${link()}\nالبريد: ${ME||''}`;
+  modal(`<h3>طلب اشتراك · ${esc(pl.n)}</h3><div class="sumr"><div><span>الباقة</span><b>${esc(pl.n)}</b></div><div><span>المدة</span><b>${yr?'سنة':'شهر'}</b></div><div><span>المبلغ</span><b>${fmt(price)} ${SAR}</b></div></div>
+  <p class="note">نرسل طلبك لفريق وِفادة على واتساب، ويرسلون لك طريقة الدفع (تحويل بنكي أو رابط دفع). أول ما يتأكد الدفع تتفعل باقتك تلقائياً في حسابك.</p>
+  <div class="acts"><a class="btn wa" id="subGo" href="https://wa.me/${SALES_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">أرسل الطلب على واتساب</a><button class="btn gh" type="button" data-close>إلغاء</button></div>`);
+  $('#subGo').addEventListener('click',()=>{sendReq({kind:'sub',plan:k,bill:yr?'y':'m'});setTimeout(()=>{closeM();toast('وصل طلبك، بنتواصل معك على واتساب')},300)})}
+async function sendReq(o){const r={...o,uid:UID||'',slug:S.biz.slug||'',name:String(S.biz.name||'').slice(0,60),email:String(ME||'').slice(0,120),st:'new',at:Date.now()};
+  if(SRC==='fb'&&FB){try{await FB.fs.addDoc(fsc('reqs'),r)}catch(e){}}else{const a=ACC[ME];if(a){(a.reqs=a.reqs||[]).push(r);persistAcc()}}}
+function pAdmin(){
+  if(!isAdmin())return topbar('الإدارة')+'<div class="pnl empty"><b>هذي الصفحة لمدير المنصة فقط</b></div>';
+  const A=ADM||{reqs:[],stores:[],subs:{}};
+  const row=s=>{const sub=A.subs[s.uid],p=planOf({created:0},sub&&{plan:sub.plan,until:sub.until});return `<tr><td><b>${esc(s.name||'—')}</b><br><a href="?m=${esc(s.slug)}" target="_blank" rel="noopener" dir="ltr">${esc(s.slug)}</a></td><td data-l="الباقة:"><span class="tagS ${p==='expired'?'s-cancel':p==='trial'?'s-prep':'s-ready'}">${PLAN_N[p]}</span></td><td data-l="تنتهي:">${sub?new Date(sub.until).toLocaleDateString('ar-SA-u-nu-latn'):'—'}</td><td><div class="ph"><select class="in sm" data-adp="${esc(s.uid)}"><option value="basic">الأساسية</option><option value="pro">الاحترافية</option><option value="gold">الذهبية</option></select><select class="in sm" data-adm="${esc(s.uid)}"><option value="1">شهر</option><option value="12" selected>سنة</option></select><button class="btn sm" data-d="adm-on" data-id="${esc(s.uid)}">تفعيل</button><button class="btn sm dn" data-d="adm-off" data-id="${esc(s.uid)}">إيقاف</button></div></td></tr>`};
+  const reqs=A.reqs.filter(r=>r.st!=='done');
+  return topbar('الإدارة',`<button class="btn sm gh" data-d="adm-load">تحديث</button>`)+`
+  <div class="kp"><div class="pnl"><span>كل الواجهات</span><b>${A.stores.length}</b></div><div class="pnl"><span>مشتركين</span><b>${A.stores.filter(s=>{const x=A.subs[s.uid];return x&&x.plan!=='trial'&&x.until>Date.now()}).length}</b></div><div class="pnl"><span>طلبات جديدة</span><b>${reqs.length}</b></div></div>
+  <div class="pnl"><h3>الطلبات الجديدة</h3>${reqs.length?`<div class="rvl">${reqs.map(r=>`<article class="rv"><header><b>${esc(r.name||'—')}</b><span class="tagS s-new">${r.kind==='domain'?'ربط دومين':'اشتراك '+esc(PLAN_N[r.plan]||r.plan||'')+(r.bill==='m'?' · شهري':' · سنوي')}</span><span class="note">${ago({at:r.at})}</span></header><p class="note" dir="ltr" style="text-align:right">${esc(r.email||'')} · ${esc(r.slug||'')}${r.domain?' · '+esc(r.domain):''}</p><div class="ph">${r.kind==='sub'?`<button class="btn sm" data-d="adm-req" data-id="${esc(r.id)}">تفعيل الباقة المطلوبة</button>`:''}<button class="btn sm gh" data-d="adm-done" data-id="${esc(r.id)}">تمت المعالجة</button></div></article>`).join('')}</div>`:'<div class="empty">ما فيه طلبات جديدة</div>'}</div>
+  <div class="pnl"><h3>الواجهات والاشتراكات</h3>${A.stores.length?`<div class="scroll"><table class="tbl"><thead><tr><th>الواجهة</th><th>الباقة</th><th>تنتهي</th><th>إجراء</th></tr></thead><tbody>${A.stores.map(row).join('')}</tbody></table></div>`:'<div class="empty">اضغط تحديث لتحميل البيانات</div>'}</div>`;
+}
+let ADM=null;
+async function admLoad(){if(!isAdmin())return;const A={reqs:[],stores:[],subs:{}};
+  try{(await FB.fs.getDocs(fsc('reqs'))).forEach(d=>A.reqs.push({id:d.id,...d.data()}))}catch(e){toast('تعذر تحميل الطلبات')}
+  try{(await FB.fs.getDocs(fsc('subs'))).forEach(d=>{const x=d.data();A.subs[d.id]={plan:x.plan,until:tsMs(x.until)}})}catch(e){}
+  try{(await FB.fs.getDocs(fsc('stores'))).forEach(d=>{const st=d.data().state||{};A.stores.push({uid:d.id,name:st.biz&&st.biz.name,slug:st.biz&&st.biz.slug})})}catch(e){}
+  A.reqs.sort((a,b)=>b.at-a.at);ADM=A;if(curPage==='dash-admin')rerender()}
+async function admSet(uid,plan,months){if(!isAdmin())return;const until=months?FB.fs.Timestamp.fromMillis(Date.now()+months*30.5*DAY):FB.fs.Timestamp.fromMillis(Date.now()-1000);
+  try{await FB.fs.setDoc(fsd('subs',uid),{plan,until});toast(months?'تفعّلت الباقة':'توقف الاشتراك');await admLoad()}catch(e){toast('تعذر الحفظ: '+(e.code||''))}}
+
 let QRP=null;
 function loadQR(){if(window.QRCode)return Promise.resolve(true);if(QRP)return QRP;QRP=new Promise(res=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.async=true;sc.onload=()=>res(true);sc.onerror=()=>{QRP=null;res(false)};document.head.appendChild(sc)});return QRP}
 function drawQRs(){
@@ -1645,6 +1706,7 @@ function pStats(){
   const hrs=Array(24).fill(0);os.forEach(o=>hrs[new Date(oAt(o)).getHours()]++);const mh=Math.max(1,...hrs);
   const word=T().mode==='book'?'الحجوزات':'الطلبات';
   const chart=(key,mx,fmtv)=>`<div class="bars ${D>7?'b30':''}" style="grid-template-columns:repeat(${D},minmax(0,1fr))">${byDay.map((x,i)=>`<div title="${esc(x.d.toLocaleDateString('ar-SA'))}: ${fmtv(x[key])}">${D<=7?`<em>${fmtv(x[key])}</em>`:''}<i style="height:${Math.max(2,Math.round(x[key]/mx*130))}px"></i><span>${D<=7||i%5===0||i===D-1?lbl(x):''}</span></div>`).join('')}</div>`;
+  if(!isPro(myPlan()))return topbar('الإحصائيات')+`<div class="kp"><div class="pnl"><span>زيارات آخر 7 أيام</span><b>${fmt(viewsFor(7).reduce((a,x)=>a+x.v,0))}</b><em>الأساسية تشمل إحصائيات الزيارات</em></div></div><div class="pnl"><h3>الزيارات</h3>${chart('v',mv,v=>fmt(v))}</div>`+proLock('المبيعات والأكثر طلباً وأوقات الذروة');
   return topbar('الإحصائيات',`<div class="bill" role="group" aria-label="الفترة" style="margin:0"><button data-d="sd" data-v="7" aria-pressed="${D===7}">آخر 7 أيام</button><button data-d="sd" data-v="30" aria-pressed="${D===30}">آخر 30 يوم</button></div>`)+`
   ${S.demo?'<p class="note">أرقام الزيارات في الحساب التجريبي توضيحية، وفي حسابك الحقيقي تتسجل كل زيارة فعلية لواجهتك.</p>':''}
   <div class="kp">
@@ -1664,6 +1726,7 @@ function pStats(){
   </div>`;
 }
 function pTables(){
+  if(!isPro(myPlan()))return topbar('إدارة الطاولات')+proLock('باركود لكل طاولة');
   const tb=S.tables||(S.tables=[]);
   return topbar('إدارة الطاولات',`<button class="btn sm gh" data-d="tb-print" ${tb.length?'':'disabled'}>اطبع الباركودات</button>`)+`
   <div class="pnl"><div class="lr"><div><h3>باركود لكل طاولة</h3><span>الزبون يمسح باركود طاولته، ويوصلك الطلب ومكتوب فيه رقم الطاولة تلقائياً.</span></div></div>
@@ -1672,6 +1735,7 @@ function pTables(){
   :`<div class="pnl empty"><b>ما أضفت طاولات بعد</b><span>اكتب عدد الطاولات واضغط أضف، ونطلع لك باركود لكل وحدة جاهز للطباعة.</span></div>`}`;
 }
 function pCustomers(){
+  if(!isPro(myPlan()))return topbar('العملاء')+proLock('قائمة العملاء');
   const all=customers(),f=(UI.cq||"").trim(),list=all.filter(c=>!f||c.nm.includes(f)||c.ph.includes(f.replace(/\D/g,'')||'§'));
   const tot=all.reduce((a,c)=>a+c.t,0),rep=all.filter(c=>c.n>1).length;
   return topbar('العملاء',`<button class="btn sm gh" data-d="cu-csv" ${all.length?'':'disabled'}>تصدير Excel</button>`)+`
@@ -1682,6 +1746,7 @@ function pCustomers(){
   <p class="note">بيانات العملاء خاصة بك وما تظهر لأحد غيرك. استخدمها للتواصل مع عملائك بعروضك بشكل لائق.</p>`;
 }
 function pReviews(){
+  if(!isPro(myPlan()))return topbar('تقييم العملاء')+proLock('تقييمات العملاء');
   const all=revList().slice().sort((a,b)=>b.at-a.at),vis=all.filter(r=>!r.h),n=vis.length,a=n?vis.reduce((x,r)=>x+r.r,0)/n:0;
   const dist=[5,4,3,2,1].map(k=>[k,vis.filter(r=>r.r===k).length]);
   return topbar('تقييم العملاء')+`<div class="two">
@@ -1692,10 +1757,12 @@ function pReviews(){
     <p class="note">المتوسط يظهر للزبائن أعلى واجهتك. التقييم المخفي ما ينحسب ولا يظهر.</p></div></div>`;
 }
 
-const PAGES={'dash-stats':pStats,'dash-tables':pTables,'dash-customers':pCustomers,'dash-reviews':pReviews,'dash':pHome,'dash-content':pContent,'dash-look':pLook,'dash-orders':pOrders,'dash-qr':pQR,'dash-domain':pDomain,'dash-loyalty':pLoyalty,'dash-plan':pPlan,'dash-info':pInfo};
+const PAGES={'dash-admin':pAdmin,'dash-stats':pStats,'dash-tables':pTables,'dash-customers':pCustomers,'dash-reviews':pReviews,'dash':pHome,'dash-content':pContent,'dash-look':pLook,'dash-orders':pOrders,'dash-qr':pQR,'dash-domain':pDomain,'dash-loyalty':pLoyalty,'dash-plan':pPlan,'dash-info':pInfo};
 let curPage='dash';
 function dashRender(page){
-  curPage=page;sidebar(page);$('#mainD').innerHTML=PAGES[page]();$('#db').classList.remove('open');
+  if(!SUB&&SRC!=='fb')ensureSub();
+  if(page==='dash-admin'&&!ADM&&isAdmin())admLoad();
+  curPage=page;sidebar(page);$('#mainD').innerHTML=planBanner()+PAGES[page]();$('#db').classList.remove('open');
   const pv=$('#pvPhone');if(pv)mountMenu(pv,S,'live');
   if($('[data-tq]')||$('#qrBox'))loadQR().then(drawQRs);
 
@@ -1713,13 +1780,16 @@ function itemForm(it,secId){
   <label class="f">الوصف<textarea class="in" id="f-d" maxlength="200">${esc(it.desc)}</textarea></label>
   <div class="g2"><label class="f">السعر (${SAR})<small>اكتب 0 إذا مجاني</small><input class="in" id="f-p" type="number" min="0" step="0.5" required value="${esc(it.price)}"></label><label class="f">السعر قبل الخصم<small>اختياري</small><input class="in" id="f-o" type="number" min="0" step="0.5" value="${it.old||''}"></label></div>
   <label class="f">${t.meta==='cal'?'السعرات الحرارية':'المدة أو الحجم'}<small>${t.meta==='cal'?'مطلوبة للمطاعم والكوفيهات حسب اشتراطات هيئة الغذاء والدواء':'مثل 45 دقيقة أو 100 مل'}</small><input class="in" id="f-m" value="${esc(it.meta)}" placeholder="${t.meta==='cal'?'450 سعرة':'45 دقيقة'}"></label>
+  ${t.mode==='cart'?`<label class="f">الإضافات الاختيارية<small>${isPro(myPlan())?'كل إضافة في سطر: الاسم - السعر. مثال: جبن إضافي - 3':'من مزايا الباقة الاحترافية'}</small><textarea class="in optx" id="f-x" rows="3" maxlength="600" placeholder="جبن إضافي - 3
+صوص حار - 0" ${isPro(myPlan())?'':'disabled'}>${esc((it.opts||[]).map(o=>o.n+' - '+(o.p||0)).join('\n'))}</textarea></label>`:''}
   <div class="f" style="font-weight:600;font-size:14px">الشارات<div class="ckb">${t.badges.map(b=>`<label><input type="checkbox" value="${esc(b)}" ${it.badges.includes(b)?'checked':''}> ${esc(b)}</label>`).join('')}</div></div>
   <div class="acts"><button class="btn" type="submit">حفظ</button><button class="btn gh" type="button" data-close>إلغاء</button></div></form>`);
   let img=it.img;
   $('#itImg').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;img=await shrink(f,640);$('#itTh').innerHTML=`<img src="${img}" alt="">`;$('#itRm').hidden=false});
   $('#itRm').addEventListener('click',()=>{img='';$('#itTh').innerHTML=art(it.art,it.bg);$('#itRm').hidden=true});
   $('#itf').addEventListener('submit',e=>{e.preventDefault();
-    const d={name:$('#f-n').value.trim(),sec:$('#f-s').value,desc:$('#f-d').value.trim(),price:+$('#f-p').value||0,old:+$('#f-o').value||0,meta:$('#f-m').value.trim(),badges:$$('#itf .ckb input:checked').map(x=>x.value),img};
+    const d={name:$('#f-n').value.trim(),sec:$('#f-s').value,desc:$('#f-d').value.trim(),price:Math.max(0,+$('#f-p').value||0),old:Math.max(0,+$('#f-o').value||0),meta:$('#f-m').value.trim(),badges:$$('#itf .ckb input:checked').map(x=>x.value),img};
+    const fx=$('#f-x');if(fx&&!fx.disabled)d.opts=fx.value.split('\n').map(l=>l.trim()).filter(Boolean).slice(0,12).map(l=>{const m=l.match(/^(.*?)(?:\s*[-–:]\s*([\d.٠-٩]+))?\s*$/);const n=(m[1]||l).trim().slice(0,40);const p=+String(m[2]||'0').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c))||0;return{n,p:Math.max(0,p)}}).filter(o=>o.n);
     if(!d.name){toast('اكتب الاسم');return}
     if(isNew)S.items.push({id:uid(),on:true,art:it.art,bg:it.bg,...d});else Object.assign(S.items.find(x=>x.id===it.id),d);
     save();closeM();rerender();toast(isNew?'انضاف العنصر':'انحفظت التعديلات')});
@@ -1762,6 +1832,10 @@ $('#v-dash').addEventListener('click',e=>{
   if(d==='layout'){S.look.layout=v;save();rerender();return}
   if(d==='rm-logo'){S.biz.logo='';save();rerender();return}
   if(d==='rm-cover'){S.biz.cover='';save();rerender();return}
+  if(d==='adm-load'){ADM=null;admLoad();toast('جاري التحديث');return}
+  if(d==='adm-on'){admSet(id,$(`[data-adp="${id}"]`).value,+$(`[data-adm="${id}"]`).value);return}
+  if(d==='adm-off'){confirmM('إيقاف اشتراك هذه الواجهة الآن؟',()=>admSet(id,'basic',0));return}
+  if(d==='adm-req'||d==='adm-done'){const r=ADM&&ADM.reqs.find(x=>x.id===id);if(!r)return;(async()=>{if(d==='adm-req'&&r.uid)await admSet(r.uid,r.plan||'pro',r.bill==='m'?1:12);try{await FB.fs.updateDoc(fsd('reqs',id),{st:'done'})}catch(e){}r.st='done';rerender()})();return}
   if(d==='omore'){UI.ol=(UI.ol||24)+24;rerender();return}
   if(d==='sd'){UI.sd=+v;rerender();return}
   if(d==='tb-print'){window.print();return}
@@ -1776,12 +1850,13 @@ $('#v-dash').addEventListener('click',e=>{
   if(d==='of'){of=v;UI.ol=24;rerender();return}
   if(d==='adv'){const o=S.orders.find(x=>x.id===id);o.st=OST[o.st][3];orderUpdate(o);save();rerender();toast('تحدّثت حالة الطلب');return}
   if(d==='cancel'){const o=S.orders.find(x=>x.id===id);o.st='cancel';orderUpdate(o);save();rerender();return}
-  if(d==='dm-save'){const n=$('#dm').value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/.*$/,'');if(n&&!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(n)){toast('اكتب الدومين بهذا الشكل: example.com');return}S.domain.name=n;S.domain.state=n?'wait':'none';save();rerender();return}
+  if(d==='dm-save'){const n=$('#dm').value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/.*$/,'');if(n&&!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(n)){toast('اكتب الدومين بهذا الشكل: example.com');return}if(!n){toast('اكتب الدومين أولاً');return}S.domain.name=n;S.domain.state='req';save();sendReq({kind:'domain',domain:n});rerender();const msg=`السلام عليكم، أبغى أربط دوميني ${n} بواجهتي في وِفادة\nالنشاط: ${S.biz.name}\nالرابط: ${link()}`;window.open(`https://wa.me/${SALES_WA}?text=${encodeURIComponent(msg)}`,'_blank','noopener');toast('وصل طلبك، بنتواصل معك على واتساب');return}
   if(d==='bill'){bill=v;rerender();return}
-  if(d==='reset'){confirmM('نمسح كل محتوى واجهتك ونرجعها فاضية؟',()=>{const t=S.biz.type;const keep={...S.biz};S=emptyState(t);S.biz={...S.biz,name:keep.name,slug:keep.slug,whats:keep.whats};save();rerender();toast('رجعت واجهتك فاضية')});return}
-  if(a.dataset.plan){toast('في النسخة الكاملة تنتقل هنا لصفحة الدفع');return}
+  if(d==='reset'){confirmM('نمسح كل محتوى واجهتك ونرجعها فاضية؟',()=>{const t=S.biz.type;const keep={...S.biz},cr=S.created;S=emptyState(t);S.created=cr;S.biz={...S.biz,name:keep.name,slug:keep.slug,whats:keep.whats};save();rerender();toast('رجعت واجهتك فاضية')});return}
+  if(a.dataset.plan){subReqModal(a.dataset.plan);return}
 });
-$('#v-dash').addEventListener('click',e=>{const p=e.target.closest('[data-plan]');if(p)toast('في النسخة الكاملة تنتقل هنا لصفحة الدفع')});
+
+$('#v-dash').addEventListener('click',e=>{const p=e.target.closest('[data-plan]');if(p){e.preventDefault();subReqModal(p.dataset.plan)}});
 $('#v-dash').addEventListener('submit',e=>{if(e.target.id!=='tbAdd')return;e.preventDefault();const k=Math.max(1,Math.min(60,+$('#tbN').value||1));S.tables=S.tables||[];if(S.tables.length+k>100){toast('الحد الأعلى 100 طاولة');return}const used=new Set(S.tables.map(t=>t.n));let n=1;for(let i=0;i<k;i++){while(used.has('طاولة '+n))n++;used.add('طاولة '+n);S.tables.push({id:uid(),n:'طاولة '+n})}save();rerender();toast(`انضافت ${k} طاولة`)});
 $('#v-dash').addEventListener('input',e=>{
   const t=e.target;
@@ -1870,9 +1945,10 @@ async function bootPublic(slug){
   if(!FB){box.innerHTML='<div class="pubmsg"><b>تعذر الاتصال</b><p>تأكد من الإنترنت وحدّث الصفحة.</p></div>';return}
   try{const sd=await FB.fs.getDoc(fsd('slugs',slug));if(!sd.exists())throw new Error('nf');PUBUID=sd.data().uid;
     const st=await FB.fs.getDoc(fsd('stores',PUBUID));if(!st.exists())throw new Error('nf');await loadImgs(PUBUID);
-    PUB=st.data().state;PUB.orders=[];document.title=PUB.biz.name+' | وِفادة';try{const T0=TYPES[PUB.biz.type]||{},d=[PUB.biz.tag,PUB.biz.city,T0.mode==='book'?'احجز موعدك أونلاين':'تصفح المنيو واطلب أونلاين'].filter(Boolean).join(' · ');const sm=(n,c,a='name')=>{let m=document.querySelector(`meta[${a}="${n}"]`);if(m)m.setAttribute('content',c)};sm('description',PUB.biz.name+' — '+d);sm('og:title',PUB.biz.name,'property');sm('og:description',d,'property');sm('og:url',location.origin+location.pathname+'?m='+slug,'property');const cl=document.querySelector('link[rel=canonical]');if(cl)cl.href=location.origin+location.pathname+'?m='+slug}catch(e){}CART.pub={};const tq=String(new URLSearchParams(location.search).get('t')||'').trim().slice(0,20);if(tq)UIS.pub={ot:0,promo:true,tb:tq,where:tq};mountMenu(box,PUB,'pub');trackView(PUBUID);
+    PUB=st.data().state;PUB.orders=[];try{const sd=await FB.fs.getDoc(fsd('subs',PUBUID));PUBSUB=sd.exists()?{plan:sd.data().plan,until:tsMs(sd.data().until)}:null}catch(e){PUBSUB=null}document.title=PUB.biz.name+' | وِفادة';try{const T0=TYPES[PUB.biz.type]||{},d=[PUB.biz.tag,PUB.biz.city,T0.mode==='book'?'احجز موعدك أونلاين':'تصفح المنيو واطلب أونلاين'].filter(Boolean).join(' · ');const sm=(n,c,a='name')=>{let m=document.querySelector(`meta[${a}="${n}"]`);if(m)m.setAttribute('content',c)};sm('description',PUB.biz.name+' — '+d);sm('og:title',PUB.biz.name,'property');sm('og:description',d,'property');sm('og:url',location.origin+location.pathname+'?m='+slug,'property');const cl=document.querySelector('link[rel=canonical]');if(cl)cl.href=location.origin+location.pathname+'?m='+slug}catch(e){}CART.pub={};const tq=String(new URLSearchParams(location.search).get('t')||'').trim().slice(0,20);if(tq)UIS.pub={ot:0,promo:true,tb:tq,where:tq};mountMenu(box,PUB,'pub');trackView(PUBUID);
   }catch(e){box.innerHTML=`<div class="pubmsg"><b>${e.message==='nf'?'الواجهة غير موجودة':'تعذر التحميل'}</b><p>${e.message==='nf'?'تأكد من الرابط أو الباركود.':'تأكد من الإنترنت وحدّث الصفحة.'}</p><a class="btn" href="${location.pathname}">زيارة وِفادة</a></div>`}
 }
+window.__wf={get S(){return S},get SUB(){return SUB},plan:()=>S?myPlan():null,setSub(p,days){if(SRC==='fb')return false;const a=ACC[ME];if(!a)return false;a.sub=p?{plan:p,until:Date.now()+days*DAY}:null;SUB=a.sub;persistAcc();return true}};
 let FBSTART=null;
 function needFb(h){h=(h||location.hash||'#home').slice(1)||'home';return h==='login'||h==='start'||h==='menu'||!!PAGES[h]}
 function startFb(){if(FBSTART)return FBSTART;READY=false;FBSTART=(async()=>{
@@ -1883,7 +1959,7 @@ function startFb(){if(FBSTART)return FBSTART;READY=false;FBSTART=(async()=>{
   let first=true;
   FB.au.onAuthStateChanged(FB.auth,async u=>{
     try{if(u)localStorage.setItem('wf-auth','1');else localStorage.removeItem('wf-auth')}catch(e){}
-    if(u){SRC='fb';UID=u.uid;ME=u.email||u.displayName||'';try{S=await loadStore(u.uid);if(S)await loadExtras(u.uid)}catch(e){S=null;toast('تعذر تحميل بياناتك، حدّث الصفحة')}if(S&&!S.biz._claimed)S.biz._claimed=S.biz.slug;if(!first&&/^(#login|#start|#?)$/.test(location.hash||'')){location.hash=S?AFTER:'start'}}
+    if(u){SRC='fb';UID=u.uid;ME=u.email||u.displayName||'';try{S=await loadStore(u.uid);if(S){await loadExtras(u.uid);await ensureSub()}}catch(e){S=null;toast('تعذر تحميل بياناتك، حدّث الصفحة')}if(S&&!S.biz._claimed)S.biz._claimed=S.biz.slug;if(!first&&/^(#login|#start|#?)$/.test(location.hash||'')){location.hash=S?AFTER:'start'}}
     else if(SRC==='fb'){UID=null;ME=null;S=null;SRC='local'}
     first=false;READY=true;route();
   });
@@ -1959,6 +2035,17 @@ function startFb(){if(FBSTART)return FBSTART;READY=false;FBSTART=(async()=>{
 .sb .mark{margin-bottom:12px}
 .sb .ft{position:sticky;bottom:-20px;margin:auto -14px -20px;padding:10px 14px 18px;background:#1e0806;box-shadow:0 -14px 18px -4px #1e0806;border-top:1px solid #ffffff14;z-index:2}
 .sb>a{min-height:38px}
+.lock{display:grid;justify-items:center;text-align:center;gap:10px;padding:40px 24px}
+.lock .lki{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 18%,transparent);color:#9a6a0c}
+.lock .lki svg{width:26px;height:26px}.lock h3{font-size:22px}.lock .note{max-width:460px}
+.pbn{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;margin-bottom:16px;border-radius:16px;background:color-mix(in srgb,var(--gold) 16%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.pbn b{font-size:15px}.pbn span{flex:1;min-width:200px;color:var(--mut);font-size:14px}
+.pbn.bad{background:color-mix(in srgb,var(--bad) 10%,var(--card));border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.sumr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}.sumr div{background:var(--sand);border-radius:12px;padding:10px;display:grid;gap:2px;text-align:center}.sumr span{font-size:12px;color:var(--mut)}
+.btn.wa{background:#1d7a4c;color:#fff;border-color:#1d7a4c}
+.mn-sheet .nom{margin:6px 0 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 8%,var(--m-card));color:var(--m-ink);font-size:13.5px;line-height:1.7;text-align:center}
+.mn.noord .plus,.mn.noord .mn-bar{display:none!important}
+.optx{font-family:inherit;line-height:1.8}
 </style>
 </body>
 </html>
