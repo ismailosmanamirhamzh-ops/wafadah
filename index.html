@@ -1125,7 +1125,9 @@ function sampleOrders(st){
 
 /* ---------- storage ---------- */
 /* ---------- BACKEND: Firebase (live) with local fallback (preview) ---------- */
-const FB_CFG={apiKey:"AIzaSyAI-TCs6Co-rGJCjRKx3pku3p1yKNGA9wM",authDomain:"wafadah.firebaseapp.com",projectId:"wafadah",storageBucket:"wafadah.firebasestorage.app",messagingSenderId:"15293551761",appId:"1:15293551761:web:166411b369db0144f71b30"};
+const IS_STAGING=/wafadah-staging/.test(location.pathname);
+const FB_CFG=IS_STAGING?{apiKey:"AIzaSyCfshBY4voWcfXgsROL3EbvpZqoIQTnFNM",authDomain:"wafadah-staging.firebaseapp.com",projectId:"wafadah-staging",storageBucket:"wafadah-staging.firebasestorage.app",messagingSenderId:"279782277566",appId:"1:279782277566:web:cbc47b083fbb740408b9ef"}:{apiKey:"AIzaSyAI-TCs6Co-rGJCjRKx3pku3p1yKNGA9wM",authDomain:"wafadah.firebaseapp.com",projectId:"wafadah",storageBucket:"wafadah.firebasestorage.app",messagingSenderId:"15293551761",appId:"1:15293551761:web:166411b369db0144f71b30"};
+if(IS_STAGING){document.title='[تجريبي] '+document.title;const mr=document.createElement('meta');mr.name='robots';mr.content='noindex,nofollow';document.head.appendChild(mr);document.addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='stgbar';b.textContent='نسخة تجريبية للاختبار · البيانات هنا منفصلة عن المنصة الأصلية';document.body.prepend(b)})}
 const FBV='10.14.1';
 let FB=null,UID=null,SRC='local',PUB=null,PUBUID=null;
 const IMG={};
@@ -2115,6 +2117,7 @@ function startFb(){if(FBSTART)return FBSTART;READY=false;FBSTART=(async()=>{
 .mn[dir=ltr],.mn[dir=ltr] .mi,.mn[dir=ltr] .fc,.mn[dir=ltr] .mn-rate,.mn[dir=ltr] .ty{text-align:left}
 .mn[dir=ltr] .mn-fd i b{transform-origin:left}
 .mn[dir=ltr] .mn-q>svg{right:auto;left:14px}.mn[dir=ltr] .mn-q input{padding:0 36px 0 44px}.mn[dir=ltr] .mn-q button{left:auto;right:8px}
+.stgbar{position:sticky;top:0;z-index:999;background:repeating-linear-gradient(45deg,#d99a1e,#d99a1e 12px,#c98a10 12px,#c98a10 24px);color:#2a1a05;font-weight:700;font-size:13px;text-align:center;padding:6px 10px}
 </style>
 </body>
 </html>
