@@ -1581,7 +1581,7 @@ let STATS={},REVS=[];
 const dayKey=(d=new Date())=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
 async function trackView(uid){try{const k='wv-'+uid+'-'+dayKey();if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const r=fsd('stores',uid,'stats',dayKey());try{await FB.fs.updateDoc(r,{v:FB.fs.increment(1)})}catch(e){await FB.fs.setDoc(r,{v:1})}}catch(e){}}
 async function loadExtras(uid){STATS={};REVS=[];if(SRC!=='fb'||!FB)return;
-  try{const q=await FB.fs.getDocs(FB.fs.query(fsc('stores',uid,'stats'),FB.fs.orderBy(FB.fs.documentId(),'desc'),FB.fs.limit(62)));q.forEach(d=>{STATS[d.id]=+d.data().v||0})}catch(e){}
+  try{const q=await FB.fs.getDocs(fsc('stores',uid,'stats'));q.forEach(d=>{STATS[d.id]=+d.data().v||0})}catch(e){}
   try{const q=await FB.fs.getDocs(FB.fs.query(fsc('stores',uid,'reviews'),FB.fs.orderBy('at','desc'),FB.fs.limit(300)));q.forEach(d=>{const x=d.data();REVS.push({id:d.id,r:+x.r||0,n:String(x.n||''),c:String(x.c||''),h:!!x.h,at:x.at&&x.at.toMillis?x.at.toMillis():Date.now()})})}catch(e){}
   syncRating();}
 function revList(){return SRC==='fb'?REVS:(S.revs||(S.revs=[]))}
