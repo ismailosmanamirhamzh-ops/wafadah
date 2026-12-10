@@ -1,0 +1,19 @@
+# وِفادة (Wafadah)
+
+> وِفادة منصة سعودية (من مكة المكرمة) تعطي المطاعم والكوفيهات والعيادات والفنادق والشقق الفندقية والصالونات والمتاجر واجهة رقمية فخمة: منيو إلكتروني بالباركود، طلبات وحجوزات بدون عمولة، كاشير ونقاط بيع، مخزون، موظفين بصلاحيات، وتقارير. تجربة مجانية 14 يوم. الموقع: https://wafadah.com
+
+Wafadah is a Saudi SaaS platform for restaurants, cafés, clinics, hotels, salons and retail stores: QR digital menus (7 languages, SFDA calorie/allergen display), commission-free ordering and bookings, POS/cashier, kitchen display, multi-branch inventory, purchase orders with a supplier portal, loyalty, and staff roles. 14-day free trial.
+
+## الحلول
+- [منيو إلكتروني بالباركود](https://wafadah.com/menu-electronic/): منيو رقمي للمطاعم بالصور والسعرات ومسببات الحساسية وسبع لغات.
+- [منيو كوفي](https://wafadah.com/cafe-menu/): منيو للكافيهات بخيارات المشروبات وبطاقة ولاء.
+- [نظام كاشير](https://wafadah.com/cashier-system/): نقاط بيع وورديات وشاشة مطبخ ومخزون.
+- [برنامج إدارة مطاعم](https://wafadah.com/restaurant-management/): منيو وطلبات وكاشير ومخزون وتقارير في منصة وحدة.
+- [حجز مواعيد](https://wafadah.com/appointment-booking/): حجز أونلاين للعيادات والصالونات.
+- [نظام فنادق](https://wafadah.com/hotel-system/): حجز مباشر بدون عمولة وخدمة غرف بالباركود.
+- [متجر إلكتروني](https://wafadah.com/online-store/): واجهة متجر وطلبات وتوصيل.
+
+## معلومات
+- الباقات: الأساسية، الاحترافية، ووِفادة الذهبية (نجهزها عنك). الأسعار: https://wafadah.com/#pricing
+- التواصل: info@wafadah.com — واتساب +966574395924
+- مركز المساعدة: https://wafadah.com/#help
