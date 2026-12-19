@@ -1,8 +1,8 @@
 # وِفادة (Wafadah)
 
-> وِفادة منصة سعودية (من مكة المكرمة) تعطي المطاعم والكوفيهات والعيادات والفنادق والشقق الفندقية والصالونات والمتاجر واجهة رقمية فخمة: منيو إلكتروني بالباركود، طلبات وحجوزات بدون عمولة، كاشير ونقاط بيع، مخزون، موظفين بصلاحيات، وتقارير. تجربة مجانية 14 يوم. الموقع: https://wafadah.com
+> وِفادة منصة سعودية (من مكة المكرمة) تعطي المطاعم والكوفيهات والعيادات والفنادق والشقق الفندقية والصالونات والمتاجر ومعارض السيارات ومعارض الأثاث والمطابخ والمكاتب العقارية واجهة رقمية فخمة: منيو إلكتروني بالباركود، طلبات وحجوزات بدون عمولة، كاشير ونقاط بيع، مخزون، موظفين بصلاحيات، وتقارير. تجربة مجانية 14 يوم. الموقع: https://wafadah.com
 
-Wafadah is a Saudi SaaS platform for restaurants, cafés, clinics, hotels, salons and retail stores: QR digital menus (7 languages, SFDA calorie/allergen display), commission-free ordering and bookings, POS/cashier, kitchen display, multi-branch inventory, purchase orders with a supplier portal, loyalty, and staff roles. 14-day free trial.
+Wafadah is a Saudi SaaS platform for restaurants, cafés, clinics, hotels, salons, retail stores, car dealers, furniture & kitchen showrooms and real-estate offices: QR digital menus (7 languages, SFDA calorie/allergen display), commission-free ordering and bookings, POS/cashier, kitchen display, multi-branch inventory, purchase orders with a supplier portal, loyalty, and staff roles. 14-day free trial.
 
 ## الحلول
 - [منيو إلكتروني بالباركود](https://wafadah.com/menu-electronic/): منيو رقمي للمطاعم بالصور والسعرات ومسببات الحساسية وسبع لغات.
@@ -12,6 +12,9 @@ Wafadah is a Saudi SaaS platform for restaurants, cafés, clinics, hotels, salon
 - [حجز مواعيد](https://wafadah.com/appointment-booking/): حجز أونلاين للعيادات والصالونات.
 - [نظام فنادق](https://wafadah.com/hotel-system/): حجز مباشر بدون عمولة وخدمة غرف بالباركود.
 - [متجر إلكتروني](https://wafadah.com/online-store/): واجهة متجر وطلبات وتوصيل.
+- [موقع معرض سيارات](https://wafadah.com/car-dealer-website/): سيارات بمواصفاتها وحاسبة قسط وحجز تجربة قيادة.
+- [موقع معرض أثاث ومطابخ](https://wafadah.com/furniture-website/): مواصفات وعينات ألوان وحاسبة بالمتر وحجز قياس وعروض أسعار ومراحل الورشة.
+- [موقع مكتب عقاري](https://wafadah.com/real-estate-website/): إعلانات برقم ترخيص الإعلان ورخصة فال وإخفاء تلقائي عند الانتهاء، حجز معاينة وحاسبة تمويل وإدارة مستأجرين.
 
 ## معلومات
 - الباقات: الأساسية، الاحترافية، ووِفادة الذهبية (نجهزها عنك). الأسعار: https://wafadah.com/#pricing
