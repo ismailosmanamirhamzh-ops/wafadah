@@ -1,28 +1,53 @@
 User-agent: *
 Allow: /
+Disallow: /tests/
 
-User-agent: GPTBot
+User-agent: Googlebot
 Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
+Disallow: /tests/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /tests/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /tests/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /tests/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /tests/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /tests/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /tests/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /tests/
+
+User-agent: Anthropic-ai
+Allow: /
+Disallow: /tests/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /tests/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /tests/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /tests/
 
 Sitemap: https://wafadah.com/sitemap.xml

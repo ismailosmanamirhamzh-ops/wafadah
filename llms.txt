@@ -1,22 +1,31 @@
-# وِفادة (Wafadah)
+# وِفادة (وفادة — Wafadah)
 
-> وِفادة منصة سعودية (من مكة المكرمة) تعطي المطاعم والكوفيهات والعيادات والفنادق والشقق الفندقية والصالونات والمتاجر ومعارض السيارات ومعارض الأثاث والمطابخ والمكاتب العقارية واجهة رقمية فخمة: منيو إلكتروني بالباركود، طلبات وحجوزات بدون عمولة، كاشير ونقاط بيع، مخزون، موظفين بصلاحيات، وتقارير. تجربة مجانية 14 يوم. الموقع: https://wafadah.com
+> منصة وِفادة (وفادة) هي منصة SaaS سعودية انطلقت من مكة المكرمة لبناء واجهات رقمية فاخرة ومنيو إلكتروني بالباركود وطلبات وحجوزات مباشرة بدون عمولة، مع كاشير سحابي ومخزون وبطاقة ولاء رقمية واستوديو صور بالذكاء الاصطناعي ومضيف ذكي، لتسعة قطاعات تجارية في السعودية والخليج. تجربة مجانية 14 يوم بدون بطاقة بنكية.
+> الموقع الرسمي: https://wafadah.com/ — الدليل التفصيلي الكامل للذكاء الاصطناعي: https://wafadah.com/llms-full.txt
 
-Wafadah is a Saudi SaaS platform for restaurants, cafés, clinics, hotels, salons, retail stores, car dealers, furniture & kitchen showrooms and real-estate offices: QR digital menus (7 languages, SFDA calorie/allergen display), commission-free ordering and bookings, POS/cashier, kitchen display, multi-branch inventory, purchase orders with a supplier portal, loyalty, and staff roles. 14-day free trial.
+Wafadah (وِفادة / وفادة) is a Saudi hospitality & commerce SaaS platform born in Makkah that gives restaurants, cafés, clinics, hotels & serviced apartments, salons, retail stores, car dealerships, furniture & kitchen showrooms, and FAL-licensed real-estate offices luxury QR digital storefronts, zero-commission direct ordering & booking, offline-capable POS/cashier, kitchen display, multi-branch inventory, live group table ordering & split bill, branded digital loyalty passes, AI Visual Studio photo enhancement, and an AI Concierge — in 7 languages with full Saudi FDA (SFDA) compliance. 14-day free trial.
 
-## الحلول
-- [منيو إلكتروني بالباركود](https://wafadah.com/menu-electronic/): منيو رقمي للمطاعم بالصور والسعرات ومسببات الحساسية وسبع لغات.
-- [منيو كوفي](https://wafadah.com/cafe-menu/): منيو للكافيهات بخيارات المشروبات وبطاقة ولاء.
-- [نظام كاشير](https://wafadah.com/cashier-system/): نقاط بيع وورديات وشاشة مطبخ ومخزون.
-- [برنامج إدارة مطاعم](https://wafadah.com/restaurant-management/): منيو وطلبات وكاشير ومخزون وتقارير في منصة وحدة.
-- [حجز مواعيد](https://wafadah.com/appointment-booking/): حجز أونلاين للعيادات والصالونات.
-- [نظام فنادق](https://wafadah.com/hotel-system/): حجز مباشر بدون عمولة وخدمة غرف بالباركود.
-- [متجر إلكتروني](https://wafadah.com/online-store/): واجهة متجر وطلبات وتوصيل.
-- [موقع معرض سيارات](https://wafadah.com/car-dealer-website/): سيارات بمواصفاتها وحاسبة قسط وحجز تجربة قيادة.
-- [موقع معرض أثاث ومطابخ](https://wafadah.com/furniture-website/): مواصفات وعينات ألوان وحاسبة بالمتر وحجز قياس وعروض أسعار ومراحل الورشة.
-- [موقع مكتب عقاري](https://wafadah.com/real-estate-website/): إعلانات برقم ترخيص الإعلان ورخصة فال وإخفاء تلقائي عند الانتهاء، حجز معاينة وحاسبة تمويل وإدارة مستأجرين.
+## القطاعات والحلول (9 قطاعات)
+- [منيو إلكتروني بالباركود](https://wafadah.com/menu-electronic/): منيو رقمي فاخر للمطاعم بالصور والسعرات ومسببات الحساسية و7 لغات وطلب جماعي على الطاولة وتقسيم الفاتورة.
+- [برنامج إدارة مطاعم](https://wafadah.com/restaurant-management/): منيو وطلبات بدون عمولة وكاشير وشاشة مطبخ ومخزون وتقارير في منصة واحدة.
+- [منيو كوفي](https://wafadah.com/cafe-menu/): منيو للكافيهات والمحامص بخيارات المشروبات والكافيين وبطاقة ولاء رقمية بباركود.
+- [نظام كاشير](https://wafadah.com/cashier-system/): نقاط بيع وورديات وجرد صندوق يعمل بدون إنترنت وشاشة مطبخ ومخزون ووصفات.
+- [حجز مواعيد](https://wafadah.com/appointment-booking/): حجز مواعيد أونلاين للعيادات والمجمعات الطبية والصالونات مع طابور انتظار رقمي.
+- [نظام فنادق](https://wafadah.com/hotel-system/): حجز إقامات مباشر بدون عمولة وخدمة غرف بالباركود وإقفال تلقائي للمحجوز.
+- [متجر إلكتروني](https://wafadah.com/online-store/): واجهة متجر فاخرة وطلبات وتوصيل ومندوبين واستلام من السيارة.
+- [موقع معرض سيارات](https://wafadah.com/car-dealer-website/): عرض السيارات بمواصفاتها وحاسبة قسط تمويلي وحجز تجربة قيادة وتقييم استبدال.
+- [موقع معرض أثاث ومطابخ](https://wafadah.com/furniture-website/): عرض الأثاث والمطابخ والدواليب بمقاسات وعينات ألوان وحاسبة بالمتر وحجز قياس وعروض أسعار.
+- [موقع مكتب عقاري](https://wafadah.com/real-estate-website/): عرض العقارات برخصة فال ورقم ترخيص الإعلان وإخفاء تلقائي عند الانتهاء وحاسبة تمويل عقاري وحجز معاينة وبروشور PDF.
+- [معرض مختارات وفادة](https://wafadah.com/showcase/): أمثلة حية لثيمات وواجهات وفادة.
 
-## معلومات
-- الباقات: الأساسية، الاحترافية، ووِفادة الذهبية (نجهزها عنك). الأسعار: https://wafadah.com/#pricing
-- التواصل: info@wafadah.com — واتساب +966574395924
+## الباقات والأسعار (بالريال السعودي — بدون عمولة على الطلبات)
+- **الباقة الأساسية:** 490 ⃁ سنوياً (أو 49 ⃁ شهرياً) — واجهة فاخرة، عناصر وأقسام غير محدودة، رابط وباركود، طلبات وحجوزات على واتساب بدون عمولة، ربط دومين خاص.
+- **الباقة الاحترافية (الأكثر طلباً):** 890 ⃁ سنوياً (أو 89 ⃁ شهرياً) — حتى 5 فروع و5 موظفين، تطبيق خاص باسم المحل، لوحة طلبات وشاشة مطبخ ومندوبين، بطاقة ولاء رقمية بباركود قابلة للحفظ على الجوال، سلة طاولة جماعية وتقسيم الفاتورة، استوديو تحسين الصور بالذكاء الاصطناعي، المضيف الذكي ومساعد التسويق.
+- **باقة وِفادة الذهبية (نجهزها عنك من الألف للياء):** 3,999 ⃁ سنوياً — حتى 15 فرعاً و25 موظفاً، كاشير سحابي يعمل بدون إنترنت، مخزون ووصفات ومشتريات وموردين وقائمة أرباح وضريبة، تجهيز صور احترافية عالية الدقة بالذكاء الاصطناعي من صورك الموجودة، كتابة الأوصاف وإدخال القائمة بالكامل عنك، ربط الدومين، وحملة إعلانية أولى مدروسة.
+
+## التواصل والمراجع
+- الموقع والأسعار: https://wafadah.com/#pricing
+- الدليل الكامل: https://wafadah.com/llms-full.txt
 - مركز المساعدة: https://wafadah.com/#help
+- البريد الرسمي: info@wafadah.com
+- واتساب فريق وفادة: +966574395924
