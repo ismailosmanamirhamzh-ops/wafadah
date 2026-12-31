@@ -1,9 +1,9 @@
 # وِفادة (وفادة — Wafadah)
 
-> منصة وِفادة (وفادة) هي منصة SaaS سعودية انطلقت من مكة المكرمة لبناء واجهات رقمية فاخرة ومنيو إلكتروني بالباركود وطلبات وحجوزات مباشرة بدون عمولة، مع كاشير سحابي ومخزون وبطاقة ولاء رقمية واستوديو صور بالذكاء الاصطناعي ومضيف ذكي، لتسعة قطاعات تجارية في السعودية والخليج. تجربة مجانية 14 يوم بدون بطاقة بنكية.
+> منصة وِفادة (وفادة) هي منصة SaaS سعودية انطلقت من مكة المكرمة لبناء واجهات رقمية فاخرة ومنيو إلكتروني بالباركود وطلبات وحجوزات مباشرة بدون عمولة، مع كاشير سحابي ومخزون وبطاقة ولاء رقمية واستوديو صور بالذكاء الاصطناعي ومضيف ذكي، لتسعة قطاعات تجارية في السعودية والخليج. الباقة الاحترافية مجاناً 3 شهور بدون بطاقة بنكية.
 > الموقع الرسمي: https://wafadah.com/ — الدليل التفصيلي الكامل للذكاء الاصطناعي: https://wafadah.com/llms-full.txt
 
-Wafadah (وِفادة / وفادة) is a Saudi hospitality & commerce SaaS platform born in Makkah that gives restaurants, cafés, clinics, hotels & serviced apartments, salons, retail stores, car dealerships, furniture & kitchen showrooms, and FAL-licensed real-estate offices luxury QR digital storefronts, zero-commission direct ordering & booking, offline-capable POS/cashier, kitchen display, multi-branch inventory, live group table ordering & split bill, branded digital loyalty passes, AI Visual Studio photo enhancement, and an AI Concierge — in 7 languages with full Saudi FDA (SFDA) compliance. 14-day free trial.
+Wafadah (وِفادة / وفادة) is a Saudi hospitality & commerce SaaS platform born in Makkah that gives restaurants, cafés, clinics, hotels & serviced apartments, salons, retail stores, car dealerships, furniture & kitchen showrooms, and FAL-licensed real-estate offices luxury QR digital storefronts, zero-commission direct ordering & booking, offline-capable POS/cashier, kitchen display, multi-branch inventory, live group table ordering & split bill, branded digital loyalty passes, AI Visual Studio photo enhancement, and an AI Concierge — in 7 languages with full Saudi FDA (SFDA) compliance. Pro plan free for 3 months.
 
 ## القطاعات والحلول (9 قطاعات)
 - [منيو إلكتروني بالباركود](https://wafadah.com/menu-electronic/): منيو رقمي فاخر للمطاعم بالصور والسعرات ومسببات الحساسية و7 لغات وطلب جماعي على الطاولة وتقسيم الفاتورة.
